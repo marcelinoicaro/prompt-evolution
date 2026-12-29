@@ -1,0 +1,59 @@
+source_row,decision,replacement_row,reason_pt
+6008,keep,,"É a melhor opção entre as 12, e os 2 casos encontrados têm este rótulo"
+6017,swap,6070,O vendedor é quem não recebeu
+6043,swap,6066,"Pergunta só o prazo, sem dizer que está pendente"
+5999,swap,6060,"Vago, não diz que é uma transferência"
+8776,keep,,"Saldo não atualizado, sem citar transferência, tem este rótulo nos 6 casos encontrados"
+2828,swap,2700,Diz que a transação está pendente
+2765,swap,2705,Não menciona o destinatário
+2798,swap,2800,Não menciona o destinatário
+2732,swap,2855,Não menciona o destinatário
+5587,swap,5543,"Fala de compra ou cartão recusado, não de transferência"
+5619,swap,5590,Mistura transferência e compra recusadas
+5594,swap,5613,"Transferência que não funciona, sem dizer que foi recusada"
+5576,swap,5562,"Fala de compra ou cartão recusado, não de transferência"
+5667,swap,5554,"Transferência que não funciona, sem dizer que foi recusada"
+7527,swap,7452,Diz que a transferência foi rejeitada ou negada
+7050,keep,,"""Transferência não é possível"" tem este rótulo nos 13 casos encontrados"
+7119,keep,,"""Transferência não é possível"" tem este rótulo nos 13 casos encontrados"
+7122,swap,7012,"Não consegue transferir, sem citar restrição"
+7145,swap,7038,"Pergunta como transferir, não relata problema"
+2066,swap,2042,"Vago, e a tradução troca ""top-up"" por ""reforço"""
+8605,swap,8481,Pergunta vaga que virou afirmação na tradução
+3285,keep,,Recarga de cripto com dinheiro sumido segue este rótulo em todo o treino
+3278,swap,3288,Não menciona recarga
+3257,swap,3232,Quase igual a outro exemplo sorteado (linha 3208)
+5966,keep,,"""Pagamento com cartão falhou"" tem este rótulo nos 3 casos encontrados"
+6731,keep,,"Pagamento parado, encerrado ou cancelado tem este rótulo nos 30 casos encontrados"
+6878,keep,,"Pagamento parado, encerrado ou cancelado tem este rótulo nos 30 casos encontrados"
+6798,swap,6785,Diz que o pagamento ou o cartão foi recusado
+6745,swap,6772,"Parece pagamento pendente, fora das 12"
+6615,swap,6698,"Não pergunta prazo, serve para várias intenções"
+6625,swap,6678,"Já está esperando, não pergunta só o prazo"
+6044,swap,6136,"Vago, não diz que é uma transferência"
+6015,swap,6116,O próprio cliente é quem não recebeu
+6007,swap,5993,"Pergunta só o prazo, sem dizer que está pendente"
+8773,keep,,"Saldo não atualizado, sem citar transferência, tem este rótulo nos 6 casos encontrados"
+8744,swap,8775,Pergunta só o prazo
+8703,keep,,"Saldo não atualizado, sem citar transferência, tem este rótulo nos 6 casos encontrados"
+2770,swap,2774,Não menciona o destinatário
+2709,swap,2752,"Fala do aplicativo, não de um destinatário"
+2782,swap,2826,Não menciona o destinatário
+5642,swap,5595,"Fala de compra ou cartão recusado, não de transferência"
+5544,swap,5545,"Fala de compra ou cartão recusado, não de transferência"
+5560,swap,5649,"Transferência que não funciona, sem dizer que foi recusada"
+5547,swap,5640,Mistura transferência e compra recusadas
+5567,swap,5672,"Transferência que não funciona, sem dizer que foi recusada"
+5656,swap,5582,"Transferência que não funciona, sem dizer que foi recusada"
+7436,swap,7502,Diz que a transferência foi rejeitada ou negada
+7135,swap,7109,"Não consegue transferir, sem citar restrição"
+7138,keep,,"""Transferência não é possível"" tem este rótulo nos 13 casos encontrados"
+7058,swap,7090,"Não consegue transferir, sem citar restrição"
+2056,swap,1955,"Problema na recarga, sem dizer que está pendente"
+8517,swap,8531,"A tradução troca ""recarga"" por ""saldo"""
+3296,swap,3299,"A recarga não chegou, mas não foi estornada"
+3237,swap,3229,"A recarga não chegou, mas não foi estornada"
+3221,swap,3266,A tradução muda o sentido (o cliente teria recarregado o aplicativo)
+6757,swap,6799,Diz que o pagamento ou o cartão foi recusado
+6787,swap,6830,"Pagamento interrompido, sem dizer que o dinheiro voltou"
+6839,swap,6844,"Fala de reembolso de compra, fora das 12"

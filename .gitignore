@@ -1,0 +1,43 @@
+# Environment and secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*service_account*.json
+
+# Terraform local state and variables (NEVER commit)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local experiment outputs, spend ledger, and caches
+.cache/
+runs/
+results/local/
+
+# Article drafts and generated figures (kept local, not tracked)
+docs/article.md
+docs/article.pt-BR.md
+docs/figures/

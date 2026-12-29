@@ -1,0 +1,480 @@
+source_row,text_en,text_pt,intent,intent_pt
+640,"new customer and filling gas today, it's not working, the thing shows pending half an hour!","novo cliente e colocando gás hoje, não está funcionando, a coisa mostra pendente há meia hora!",pending_top_up,recarga_pendente
+641,My card was topped this morning but I can't see the funds. Why didn't it complete?,"Meu cartão foi carregado esta manhã, mas não consigo ver os fundos. Por que não foi completado?",pending_top_up,recarga_pendente
+642,What would lead to my top up still pending?,O que poderia fazer com que meu complemento ainda estivesse pendente?,pending_top_up,recarga_pendente
+643,there's a delay in my top-up,Há um atraso na minha recarga.,pending_top_up,recarga_pendente
+644,Is there a reason my top up hasn't gone through,Há alguma razão pela qual minha recarga não foi processada?,pending_top_up,recarga_pendente
+645,The top-up is pending.,O recarregamento está pendente.,pending_top_up,recarga_pendente
+646,Could you explain why my top-up has gone through yet?,Você poderia explicar por que meu recarga ainda não foi processada?,pending_top_up,recarga_pendente
+647,"I've already topped up, but I cannot see the funds being available. What happened?","Já coloquei crédito, mas não consigo ver os fundos disponíveis. O que aconteceu?",pending_top_up,recarga_pendente
+648,What is going on? My top-up is still pending. I use your system all the time but now it is just showing as pending.,"O que está acontecendo? Meu recarregamento ainda está pendente. Eu uso seu sistema o tempo todo, mas agora está apenas mostrando como pendente.",pending_top_up,recarga_pendente
+649,I do not see a top-up processed.,Não vejo um recarga processada.,pending_top_up,recarga_pendente
+650,I topped up but it didn't complete,"Eu recarreguei, mas não completou.",pending_top_up,recarga_pendente
+651,"So, I am a new customer and attempted to top up for the very first time today. It's already been pending for half an hour and doesn't seem to be working. I need to please get this fixed.","Então, eu sou um novo cliente e tentei recarregar pela primeira vez hoje. Já está pendente há meia hora e parece que não está funcionando. Preciso que isso seja resolvido, por favor.",pending_top_up,recarga_pendente
+652,My top up is pending.,Meu recarga está pendente.,pending_top_up,recarga_pendente
+653,Can you look into my top up please. I made it over three hours ago and yet it's still pending.,"Você pode verificar meu recarregamento, por favor? Eu fiz há mais de três horas e ainda está pendente.",pending_top_up,recarga_pendente
+654,Can you please make my top up go through as soon as possible. I really need the money and it has been pending for an hour already.,"Você pode, por favor, fazer meu reabastecimento ser processado o mais rápido possível? Eu realmente preciso do dinheiro e já está pendente há uma hora.",pending_top_up,recarga_pendente
+655,"What's going on with the top-up? All it says is pending, pending, pending! I use your service several times a week and have never had a problem before! What's going on here?","O que está acontecendo com a recarga? Tudo o que diz é pendente, pendente, pendente! Eu uso seu serviço várias vezes por semana e nunca tive um problema antes! O que está acontecendo aqui?",pending_top_up,recarga_pendente
+656,why hasn't my top up gone through yet,Por que meu recarga ainda não foi processada?,pending_top_up,recarga_pendente
+657,top-up is slow to process,o recarregamento está lento para processar.,pending_top_up,recarga_pendente
+658,"Is there something wrong with your website? I tried topping up my account and it's been close to two hours now and it's still at ""pending"" for some reason. I just joined with you guys and this is the first attempt at this, so maybe I'm wrong, but shouldn't this be instant?","Há algo de errado com o seu site? Tentei adicionar créditos à minha conta e já faz quase duas horas e ainda está ""pendente"" por algum motivo. Eu acabei de me juntar a vocês e esta é a primeira tentativa, então talvez esteja errado, mas isso não deveria ser instantâneo?",pending_top_up,recarga_pendente
+659,"I topped up by card a while ago and it's still pending, surely it should be done by now?","Eu carreguei por cartão há um tempo e ainda está pendente, certamente deveria ter sido concluído até agora?",pending_top_up,recarga_pendente
+660,Why hasn't my top-up been completed?,Por que meu recarregamento não foi concluído?,pending_top_up,recarga_pendente
+661,top up did not complete,recarga não foi concluída.,pending_top_up,recarga_pendente
+662,So I just put my top-up into the card and it hasn't changed.,Então eu acabei de colocar meu recarga no cartão e não mudou..,pending_top_up,recarga_pendente
+663,Why is my top up still pending?,Por que meu recarga ainda está pendente?,pending_top_up,recarga_pendente
+664,"Your top-up function isn't working, it still says pending even though I know my card works.","A função de recarga não está funcionando, ainda diz pendente, mesmo sabendo que meu cartão funciona.",pending_top_up,recarga_pendente
+665,"Hi I'm a new customer and tried topping up for the first time today, seems it's not working, the thing shows up as pending since half an hour already! Please fix it!","Oi, sou um novo cliente e tentei fazer um recarregamento pela primeira vez hoje, parece que não está funcionando, já faz meia hora que está aparecendo como pendente! Por favor, consertem isso!",pending_top_up,recarga_pendente
+666,"OMG! I'm trying to load my card and it wont top up! I desperately need the money either on my card or in my bank, where is it?","Meu Deus! Estou tentando carregar meu cartão e não está conseguindo! Eu preciso desesperadamente do dinheiro, seja no meu cartão ou na minha conta, onde está?",pending_top_up,recarga_pendente
+667,I'm attempting to top-up my account but it has been pending for an hour.,"Estou tentando recarregar minha conta, mas está pendente há uma hora.",pending_top_up,recarga_pendente
+668,Why is my top-up still outstanding?,Por que meu recarga ainda está pendente?,pending_top_up,recarga_pendente
+669,What does it mean when my top up is saying still pending?,O que significa quando meu recarga está dizendo ainda pendente?,pending_top_up,recarga_pendente
+670,"My top up hasn't worked, it's been stuck in pending for the last couple hours","Meu recarregamento não funcionou, está parado em pendente há algumas horas.",pending_top_up,recarga_pendente
+671,It doesn't look like the top-up completed.,Parece que a recarga não foi concluída.,pending_top_up,recarga_pendente
+672,Why does my top up say still pending when I used my card to do it.,Por que meu recarregamento ainda está pendente quando eu usei meu cartão para fazê-lo?,pending_top_up,recarga_pendente
+673,Where is the money I topped off with?,Onde está o dinheiro que eu recarreguei?,pending_top_up,recarga_pendente
+674,"Hi. I'm a new customer to your system and I think something isn't working right - or maybe it is. Maybe you can confirm. I tried to top up today (my first time ever) and it's been stuck at ""pending"" for over an hour now. Is it supposed to do this or is there something wrong in the system?","Oi. Sou um cliente novo no seu sistema e acho que algo não está funcionando direito - ou talvez esteja. Talvez você possa confirmar. Tentei fazer uma recarga hoje (minha primeira vez) e está preso em ""pendente"" há mais de uma hora. É para fazer isso ou tem algo errado no sistema?",pending_top_up,recarga_pendente
+675,Why is my top-up still pending?,Por que meu recarga ainda está pendente?,pending_top_up,recarga_pendente
+676,Topping up my card is not working because I believe the top up is pending,Recarregar meu cartão não está funcionando porque acredito que a recarga está pendente.,pending_top_up,recarga_pendente
+677,When will my top-up process?,Quando será o meu processo de recarga?,pending_top_up,recarga_pendente
+678,"The top-up has a definite problem! I regularly use your service and haven't had a problem before, but now the top-up just shows pending. Please tell my why it continues to show pending.","A recarga tem um problema definitivo! Eu uso seu serviço regularmente e nunca tive um problema antes, mas agora a recarga apenas aparece como pendente. Por favor, me diga por que ela continua aparecendo como pendente.",pending_top_up,recarga_pendente
+679,"I tried topping up but my funds seem to be pending. I want to buy something right now, what do I do?","Eu tentei recarregar, mas meus fundos parecem estar pendentes. Quero comprar algo agora, o que devo fazer?",pending_top_up,recarga_pendente
+840,"I completed an in country transfer a few days ago and was sure to check the account information several times since the transaction was completed, but the funds are still not available. What is the problem?","Concluí uma transferência interna há alguns dias e tive certeza de verificar as informações da conta várias vezes desde que a transação foi concluída, mas os fundos ainda não estão disponíveis. Qual é o problema?",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+841,My money transfer has not arrived.,Minha transferência de dinheiro não chegou.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+842,I am still waiting for a transaction to be completed,Ainda estou aguardando a conclusão de uma transação.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+843,I made a money transaction but the recipient can't see it,"Eu fiz uma transação de dinheiro, mas o destinatário não consegue vê-la.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+844,I tried to send someone money but they haven't received it.,"Eu tentei enviar dinheiro para alguém, mas eles não o receberam.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+845,How long does it take for a transfer to get to a recipient?,Quanto tempo leva para uma transferência chegar a um destinatário?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+846,How can the recipient see my money transaction?,Como o destinatário pode ver minha transação de dinheiro?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+847,I transferred money but the recipient says it has not arrived. Why would this be?,"Eu transferi dinheiro, mas o destinatário diz que não chegou. Por que isso pode acontecer?",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+848,The transfer I did hasn't arrived,A transferência que eu fiz ainda não chegou.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+849,how long do money transfers take?,Quanto tempo levam as transferências de dinheiro?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+850,I transferred some money and it didint arrive,Eu transferi um pouco de dinheiro e não chegou.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+851,Where is the transfer I started?,Onde está a transferência que eu iniciei?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+852,transaction failed?,transação falhou?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+853,"I just finished sending money, but it's not logging on the recipient side.","Acabei de terminar de enviar dinheiro, mas não está registrando do lado do destinatário.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+854,I completed a money transaction but the recipient hasn't received it,"Eu completei uma transação de dinheiro, mas o destinatário não a recebeu.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+855,The receipient doesn't see my money transfer.,O destinatário não vê minha transferência de dinheiro.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+856,"I transferred the rent payment for my new place a couple days ago but the landlord says it's not there yet, despite showing up as done on my side. I checked the account number I sent it to and it's definitely correct. Can you please verify if the transaction really went through or not?","Eu transferi o pagamento do aluguel do meu novo lugar há alguns dias, mas o proprietário diz que ainda não chegou, apesar de aparecer como concluído do meu lado. Verifiquei o número da conta para a qual enviei e está definitivamente correto. Você pode verificar se a transação realmente foi concluída ou não?",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+857,I need to find out why my transfer didn't get there.,Preciso descobrir por que minha transferência não chegou lá.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+858,"I've just moved address from a place in Durham to a place in Walton-On-The-Naze. I have a new landlord at my new house and they haven't got my payment but I know I sent it on time, can you check they got it please?","Acabei de mudar de endereço de um lugar em Durham para um lugar em Walton-On-The-Naze. Tenho um novo proprietário na minha nova casa e eles não receberam meu pagamento, mas sei que o enviei a tempo. Você pode verificar se eles receberam, por favor?",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+859,I sent money. They haven't received it.,Eu enviei dinheiro. Eles não o receberam.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+860,"Hey, I need some help figuring out way my transfer is not complete yet. My Landlord hasn't got the money yet.She should have received it by now.","Ei, eu preciso de ajuda para descobrir por que minha transferência ainda não está completa. Meu senhorio ainda não recebeu o dinheiro. Ela já deveria tê-lo recebido até agora.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+861,"The day before yesterday, I performed a transfer which was within this country. It still hasn't gone through. Can you check on that? The account number is definitely correct, as I've checked and double checked.","Anteontem, eu realizei uma transferência dentro deste país. Ela ainda não foi processada. Você pode verificar isso? O número da conta está definitivamente correto, pois eu conferi e conferi novamente.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+862,"I'm having a problem with a money transfer. I sent some money to a friend a couple of hours ago, and they haven't received it yet. Why hasn't it gotten to them? How long do transfers need to go through?","Estou tendo um problema com uma transferência de dinheiro. Enviei algum dinheiro para um amigo há algumas horas, e ele ainda não recebeu. Por que não chegou até ele? Quanto tempo as transferências levam para ser concluídas?",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+863,I transferred some money but the receiver can't pick it up for some reason.,"Eu transferi um pouco de dinheiro, mas o destinatário não consegue retirar por algum motivo.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+864,Where is the transaction I made to a friend?,Onde está a transação que fiz para um amigo?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+865,My friend still hasn't gotten a transaction I made.,Meu amigo ainda não recebeu uma transação que fiz.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+866,Im waiting for my transaction to go through.,Estou esperando a minha transação ser processada.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+867,I made a transaction and it is taking a very long time to go through.,Eu fiz uma transação e está levando muito tempo para ser concluída.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+868,Is there a reason why my transaction is taking so long?,Há alguma razão pela qual minha transação está demorando tanto?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+869,How long will it take for my transaction to be completed?,Quanto tempo levará para minha transação ser concluída?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+870,I sent some money and the receiver can't access it.,Eu enviei algum dinheiro e o destinatário não consegue acessá-lo.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+871,I sent my friend some money a few hours ago but she has not received it yet. She really needs it. How long does this take?,"Enviei um pouco de dinheiro para minha amiga há poucas horas, mas ela ainda não recebeu. Ela realmente precisa. Quanto tempo isso leva?",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+872,The person I sent money to hasn't gotten it yet!,A pessoa para quem enviei dinheiro ainda não o recebeu!,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+873,When will my funds transfer?,Quando minha transferência de fundos será feita?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+874,"How long does it take for transfers to finish? I sent funds to my pal, and she says that she has not gotten anything.","Quanto tempo leva para as transferências serem concluídas? Eu enviei fundos para minha amiga, e ela diz que não recebeu nada.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+875,"How long do transfers need to come through? I sent some money to a friend, she needs it urgently, but seems it's still not there yet after a couple hours.","Quanto tempo as transferências demoram para serem processadas? Eu enviei dinheiro para uma amiga, ela precisa urgentemente, mas parece que ainda não chegou depois de algumas horas.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+876,How long until my friend receives my transaction?,Quanto tempo até meu amigo receber minha transação?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+877,Why hasn't my recipient received their money?,Por que meu destinatário não recebeu o dinheiro?,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+878,I am still awaiting the completion of the transaction.,Estou aguardando a conclusão da transação.,transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+879,I transferred some money but the recipient is having trouble withdrawing.,"Transfiri um pouco de dinheiro, mas o destinatário está tendo dificuldades para sacar.",transfer_not_received_by_recipient,transferência_não_recebida_pelo_destinatário
+1000,My top-up was cancelled; will I receive a refund?,Meu recarregamento foi cancelado; eu receberei um reembolso?,top_up_reverted,recarga_cancelada
+1001,How do I fix a reverted top up?,Como posso resolver uma recarga que foi revertida?,top_up_reverted,recarga_cancelada
+1002,Is it possible to tell if my top up has reverted?,É possível saber se meu recarregamento foi revertido?,top_up_reverted,recarga_cancelada
+1003,"My top-up showed as complete, but it's no longer there! What's going on here?","Meu recarregamento apareceu como completo, mas não está mais lá! O que está acontecendo aqui?",top_up_reverted,recarga_cancelada
+1004,"Hi, i don't know what's going on i've just paid for my top up twice by accident can you help me get a refund please.","Oi, eu não sei o que está acontecendo, eu acabei de pagar pela recarga duas vezes por acidente, você pode me ajudar a conseguir um reembolso, por favor?",top_up_reverted,recarga_cancelada
+1005,It seems my top up is reverted?,Parece que minha recarga foi revertida?,top_up_reverted,recarga_cancelada
+1006,The app wouldn't accept my top up.,O aplicativo não aceitou meu recarregamento.,top_up_reverted,recarga_cancelada
+1007,"I topped up my account and even though it was confirmed at first, the money isn't there anymore! why did this happen, and where did my money go?","Fiz uma recarga na minha conta e, embora tenha sido confirmada a princípio, o dinheiro não está mais lá! Por que isso aconteceu e para onde foi o meu dinheiro?",top_up_reverted,recarga_cancelada
+1008,"I believe my money did not go through with my top up, was there a problem on your end?","Acredito que meu dinheiro não foi processado na recarga, houve algum problema do lado de vocês?",top_up_reverted,recarga_cancelada
+1009,"My top-up was reverted, why did this happen?","Meu recarregamento foi revertido, por que isso aconteceu?",top_up_reverted,recarga_cancelada
+1010,I put money into my account for the minimum balance but the application didn't accept.,"Eu coloquei dinheiro na minha conta para o saldo mínimo, mas o aplicativo não aceitou.",top_up_reverted,recarga_cancelada
+1011,Can you tell me if my top-up has been cancelled?,Você pode me dizer se minha recarga foi cancelada?,top_up_reverted,recarga_cancelada
+1012,I got topped up but the application reverted it.,"Minha recarga foi creditada, mas o aplicativo a reverteu.",top_up_reverted,recarga_cancelada
+1013,Why would my top up be cancelled?,Por que meu recarga seria cancelada?,top_up_reverted,recarga_cancelada
+1014,There appears to have been a reversion in my top up,Parece que houve uma reversão na minha recarga.,top_up_reverted,recarga_cancelada
+1015,The application reverted my top-up.,O aplicativo reverteu minha recarga.,top_up_reverted,recarga_cancelada
+1016,I think my top-up was cancelled.,Acho que minha recarga foi cancelada.,top_up_reverted,recarga_cancelada
+1017,I believed crypto top up with something you offered. This does not seem to be working. The money has been removed from my account though so what's going on?,"Eu acreditava que o recarregamento de criptomoedas era algo que você oferecia. Isso não parece estar funcionando. O dinheiro foi removido da minha conta, então o que está acontecendo?",top_up_reverted,recarga_cancelada
+1018,I topped up but the app reverted it,"Eu carreguei, mas o aplicativo reverteu.",top_up_reverted,recarga_cancelada
+1019,I went to top up and it is no longer there. Was it sent back?,Eu fui recarregar e não está mais lá. Foi enviado de volta?,top_up_reverted,recarga_cancelada
+1020,What happened to my top-up?,O que aconteceu com meu recarregamento?,top_up_reverted,recarga_cancelada
+1021,Can you tell me why my top up was reverted?,Você pode me dizer por que meu saldo foi revertido?,top_up_reverted,recarga_cancelada
+1022,For what reason would a top up be reverted and returned to my account?,Por que um saldo seria revertido e retornado à minha conta?,top_up_reverted,recarga_cancelada
+1023,"When I topped up, the app reverted my funds.","Quando eu fiz a recarga, o aplicativo reverteu meus fundos.",top_up_reverted,recarga_cancelada
+1024,What happened to where my top-up was canceled?,O que aconteceu para a minha recarga ter sido cancelada?,top_up_reverted,recarga_cancelada
+1025,I tryed to make a top-up with cryptocurrency but the payment was referted.,"Tentei fazer uma recarga com criptomoeda, mas o pagamento foi revertido.",top_up_reverted,recarga_cancelada
+1026,The app reverted my top off.,O aplicativo reverteu a minha recarga.,top_up_reverted,recarga_cancelada
+1027,The app reverted my action when I topped up.,O aplicativo reverteu minha ação quando fiz a recarga.,top_up_reverted,recarga_cancelada
+1028,Was my top up reversed?,Minha recarga foi revertida?,top_up_reverted,recarga_cancelada
+1029,"I see my top-up was canceled, but why?",Vi que minha recarga foi cancelada. Gostaria de saber o motivo.,top_up_reverted,recarga_cancelada
+1030,Do you know if my top-up has been cancelled?,Você sabe se minha recarga foi cancelada?,top_up_reverted,recarga_cancelada
+1031,has my top-up has been cancelled,minha recarga foi cancelada.,top_up_reverted,recarga_cancelada
+1032,My top-up was revoked.,Minha recarga foi revogada.,top_up_reverted,recarga_cancelada
+1033,Causes of top-up cancellation,Causas de cancelamento de recarga.,top_up_reverted,recarga_cancelada
+1034,The app reverted what I topped up.,O aplicativo reverteu a recarga que eu fiz.,top_up_reverted,recarga_cancelada
+1035,Has my top up been reverted?,Meu recarregamento foi revertido?,top_up_reverted,recarga_cancelada
+1036,Im very upset as my top-up was canceled and I have no idea why.,Estou muito chateado porque minha recarga foi cancelada e não faço ideia do porquê.,top_up_reverted,recarga_cancelada
+1037,My top-up has been cancelled.,Meu recarregamento foi cancelado.,top_up_reverted,recarga_cancelada
+1038,On my last transaction it seem that my top-up was not successful.,"Na minha última transação, parece que meu recarregamento não foi bem-sucedido.",top_up_reverted,recarga_cancelada
+1039,I'd like to know why my top-up was canceled please.,"Eu gostaria de saber por que minha recarga foi cancelada, por favor.",top_up_reverted,recarga_cancelada
+1720,I tried to make a transfer and it was declined. Why?,Tentei fazer uma transferência e foi recusada. Por quê?,declined_transfer,transferência_recusada
+1721,Good morning. I tried to make a purchase with my credit card last night and again this morning. Both times it was declined. Can you investigate?,Bom dia. Tentei fazer uma compra com meu cartão de crédito ontem à noite e novamente esta manhã. Nas duas vezes foi recusado. Você pode investigar?,declined_transfer,transferência_recusada
+1722,I am getting continuous failure for all my transfers. I have cross checked each recipient detail again and again and everything is correct.,Estou tendo falhas contínuas em todas as minhas transferências. Verifiquei os detalhes de cada destinatário repetidamente e tudo está correto.,declined_transfer,transferência_recusada
+1723,why was my transfer declined,por que minha transferência foi recusada,declined_transfer,transferência_recusada
+1724,What would make a decline message show up during a transfer?,O que faria uma mensagem de recusa aparecer durante uma transferência?,declined_transfer,transferência_recusada
+1725,Why do you keep declining my transfers?it was always been working really well so far but when I tried to buy something just now the card got declined . I tried couple of times already but same thing is happening.,"Por que você continua recusando minhas transferências? Sempre funcionou muito bem até agora, mas quando tentei comprar algo agora há pouco, o cartão foi recusado. Já tentei algumas vezes, mas a mesma coisa está acontecendo.",declined_transfer,transferência_recusada
+1726,"How can I fix my card, it got declined twice.","Como posso consertar meu cartão, ele foi recusado duas vezes.",declined_transfer,transferência_recusada
+1727,Why did a transfer get declined?,Por que uma transferência foi recusada?,declined_transfer,transferência_recusada
+1728,My transfers are being declined. IT has always worked for me but now it's declining my card. I've tried several times.,"Minhas transferências estão sendo recusadas. Sempre funcionou para mim, mas agora está recusando meu cartão. Eu tentei várias vezes.",declined_transfer,transferência_recusada
+1729,Why did my transfer decline,Por que minha transferência foi recusada?,declined_transfer,transferência_recusada
+1730,The card got declined twice when I tried to use it to buy something online yesterday.,O cartão foi recusado duas vezes quando tentei usá-lo para comprar algo online ontem.,declined_transfer,transferência_recusada
+1731,"If the transfer details have already but reviewed and confirmed that they are correct, what other reason would cause my transfer to be declined?","Se os detalhes da transferência já foram revisados e confirmados como corretos, qual outra razão poderia fazer com que minha transferência fosse recusada?",declined_transfer,transferência_recusada
+1732,Why did I get a transfer declined?,Por que meu pedido de transferência foi recusado?,declined_transfer,transferência_recusada
+1733,Why did my my transfer get declined?,Por que minha transferência foi recusada?,declined_transfer,transferência_recusada
+1734,How do I contact customer support about a transfer?,Como posso entrar em contato com o suporte ao cliente sobre uma transferência?,declined_transfer,transferência_recusada
+1735,"You keep declining my transfers? It's always been working really well so far, but when I tried to buy something just now the card got declined. I tried couple times already but same thing.","Você continua recusando minhas transferências? Sempre funcionou muito bem até agora, mas quando tentei comprar algo agora há pouco, o cartão foi recusado. Já tentei algumas vezes, mas a mesma coisa acontece.",declined_transfer,transferência_recusada
+1736,Why was I unable to do a transfer?,Por que eu não consegui fazer a transferência?,declined_transfer,transferência_recusada
+1737,Trouble transferring transaction contact for help,Estou com problemas para efetuar a transferência. Poderiam me orientar ou encaminhar ao suporte para ajuda?,declined_transfer,transferência_recusada
+1738,Why could my transfer have been declined?,Por que minha transferência pode ter sido recusada?,declined_transfer,transferência_recusada
+1739,When I try and to buy something using my card it keeps getting declined.,"Quando tento comprar algo usando meu cartão, ele continua sendo recusado.",declined_transfer,transferência_recusada
+1740,I could not do a transfer because it was declined,Não consegui fazer uma transferência porque foi negada.,declined_transfer,transferência_recusada
+1741,"When I submit a transfer, it is being declined. The information I put in has been reviewed.","Quando faço uma transferência, ela está sendo recusada. As informações que coloquei foram revisadas.",declined_transfer,transferência_recusada
+1742,Why was the transfer declined?,Por que a transferência foi recusada?,declined_transfer,transferência_recusada
+1743,What is the reason my transfer was declined?,Qual é o motivo pelo qual minha transferência foi recusada?,declined_transfer,transferência_recusada
+1744,My transfer got declined.,Minha transferência foi recusada.,declined_transfer,transferência_recusada
+1745,My transfer was declined,Minha transferência foi recusada.,declined_transfer,transferência_recusada
+1746,"I tired to move my money, but my transfer was declined.","Eu tentei transferir meu dinheiro, mas minha transferência foi negada.",declined_transfer,transferência_recusada
+1747,I would like to know why my transfer was declined.,Eu gostaria de saber por que minha transferência foi recusada.,declined_transfer,transferência_recusada
+1748,"I tried to make a transfer, but it was declined. Can you tell me why?","Eu tentei fazer uma transferência, mas foi recusada. Você pode me dizer por quê?",declined_transfer,transferência_recusada
+1749,For what reason was my transfer declined?,Por qual motivo minha transferência foi recusada?,declined_transfer,transferência_recusada
+1750,My transfer has been declined and I know it should have went through.,Minha transferência foi recusada e eu sei que deveria ter sido aprovada.,declined_transfer,transferência_recusada
+1752,I can't transfer money from my account.,Não consigo transferir dinheiro da minha conta.,declined_transfer,transferência_recusada
+1753,"Why would my transfer be declined? I've checked that I've put in all the right details, but it is still declined.","Por que minha transferência seria negada? Eu verifiquei se coloquei todos os detalhes corretos, mas ainda assim foi negada.",declined_transfer,transferência_recusada
+1754,I tried to buy something online yesterday but it kept saying declined. Tried again today but same thing happened. What's broken?,"Tentei comprar algo online ontem, mas continuava dizendo recusado. Tentei novamente hoje, mas a mesma coisa aconteceu. O que está quebrado?",declined_transfer,transferência_recusada
+1755,I tried to buy something online yesterday but it wouldn't stop saying declined. Tried again today but same thing happened. What's Broken?,"Eu tentei comprar algo online ontem, mas não parava de dizer recusado. Tentei novamente hoje, mas a mesma coisa aconteceu. O que está quebrado?",declined_transfer,transferência_recusada
+1756,My card is being declined online. Could you tell me what might be broken or wrong with the account?,Meu cartão está sendo recusado online. Você poderia me dizer o que pode estar quebrado ou errado com a conta?,declined_transfer,transferência_recusada
+1757,Are there any restrictions causing my transfer to be declined?,Há alguma restrição que esteja fazendo com que minha transferência seja recusada?,declined_transfer,transferência_recusada
+1758,"I was attempting to purchase a golf club off eBay yesterday, but my credit card was declined. I tried multiple times, and again this morning. Can you check into my card please?","Eu estava tentando comprar um taco de golfe no eBay ontem, mas meu cartão de crédito foi recusado. Tentei várias vezes e novamente esta manhã. Você pode verificar meu cartão, por favor?",declined_transfer,transferência_recusada
+1759,"I think my transfer was declined, but why?","Eu acho que minha transferência foi recusada, mas por quê?",declined_transfer,transferência_recusada
+1800,My credit card was declined.,Meu cartão de crédito foi recusado.,declined_card_payment,pagamento_do_cartão_recusado
+1801,The new card that was just sent to me was declined multiple times yesterday when I tried to use it at a restaurant to pay for my dinner. I am really disappointed and embarrassed that my card was denied when I tried to use it to pay for my friend's birthday dinner.,O novo cartão que foi enviado para mim foi recusado várias vezes ontem quando tentei usá-lo em um restaurante para pagar meu jantar. Estou realmente decepcionado e envergonhado que meu cartão foi negado quando tentei usá-lo para pagar o jantar de aniversário do meu amigo.,declined_card_payment,pagamento_do_cartão_recusado
+1802,Why was my card payment declined?,Por que o pagamento com meu cartão foi recusado?,declined_card_payment,pagamento_do_cartão_recusado
+1803,I was trying to purchase something at the store today and my card has been declined. Why has this happened?,Eu estava tentando comprar algo na loja hoje e meu cartão foi recusado. Por que isso aconteceu?,declined_card_payment,pagamento_do_cartão_recusado
+1804,"My payment has been declined, I thought this issue was fixed!","Meu pagamento foi recusado, eu pensei que esse problema tivesse sido resolvido!",declined_card_payment,pagamento_do_cartão_recusado
+1805,My card was declined in a shop,Meu cartão foi recusado em uma loja.,declined_card_payment,pagamento_do_cartão_recusado
+1806,Why did it decline my payment?,Por que meu pagamento foi recusado?,declined_card_payment,pagamento_do_cartão_recusado
+1807,My card declined,Meu cartão foi recusado.,declined_card_payment,pagamento_do_cartão_recusado
+1808,Can you look at my account ans see why my card was declined,Você pode olhar a minha conta e ver por que meu cartão foi recusado?,declined_card_payment,pagamento_do_cartão_recusado
+1809,"I was out today looking forward to pay with my new card, turns out the payment just kept getting declined. This is really sad, what's going on?","Eu saí hoje ansioso para pagar com meu novo cartão, mas parece que o pagamento estava sendo constantemente recusado. Isso é realmente triste, o que está acontecendo?",declined_card_payment,pagamento_do_cartão_recusado
+1810,Why was a transaction on my card declined?,Por que uma transação no meu cartão foi recusada?,declined_card_payment,pagamento_do_cartão_recusado
+1811,My new card keeps getting declined. I was very excited to use it for the first time today. Why is this doing this?,Meu novo cartão continua sendo recusado. Eu estava muito animado para usá-lo pela primeira vez hoje. Por que isso está acontecendo?,declined_card_payment,pagamento_do_cartão_recusado
+1812,"My latest payment was declined, I was told everything was back to working order. What happened?","Meu último pagamento foi recusado, me disseram que tudo estava de volta ao funcionamento normal. O que aconteceu?",declined_card_payment,pagamento_do_cartão_recusado
+1813,I know I have enough funds in my account but my card payment hasn't worked for some reason. What do I do?,"Eu sei que tenho fundos suficientes na minha conta, mas o pagamento com meu cartão não funcionou por algum motivo. O que eu devo fazer?",declined_card_payment,pagamento_do_cartão_recusado
+1814,Why doesn't the card payment work,Por que o pagamento com cartão não funciona?,declined_card_payment,pagamento_do_cartão_recusado
+1815,I'm really stuck. I don't know why but my card payment has not gone through.,"Estou realmente preso. Não sei por que, mas meu pagamento com cartão foi recusado.",declined_card_payment,pagamento_do_cartão_recusado
+1816,"I have a card payment that was declined, but why?","Eu tenho um pagamento com cartão que foi recusado, mas por quê?",declined_card_payment,pagamento_do_cartão_recusado
+1817,Do you know why my card payment did not work?,Você sabe por que meu pagamento com cartão não funcionou?,declined_card_payment,pagamento_do_cartão_recusado
+1818,Something is wrong with my payment account since it has been declined,"Algo está errado com minha conta de pagamento, pois foi recusada.",declined_card_payment,pagamento_do_cartão_recusado
+1819,Why are you declining my payment? Everything was fine.,Por que você está recusando meu pagamento? Estava tudo certo..,declined_card_payment,pagamento_do_cartão_recusado
+1820,I don't know why my payment didn't work.,Eu não sei por que meu pagamento não funcionou.,declined_card_payment,pagamento_do_cartão_recusado
+1821,My card payment did not work.,Meu pagamento com cartão não funcionou.,declined_card_payment,pagamento_do_cartão_recusado
+1822,Why is my debit card being declined when I have money?,Por que meu cartão de débito está sendo recusado se eu tenho dinheiro?,declined_card_payment,pagamento_do_cartão_recusado
+1823,My card was not accepted.,Meu cartão não foi aceito.,declined_card_payment,pagamento_do_cartão_recusado
+1824,I have no idea why my card payment did not work.,Não tenho ideia do porquê meu pagamento com cartão não funcionou.,declined_card_payment,pagamento_do_cartão_recusado
+1825,"My card payment didn't work, can you help?","Meu pagamento com cartão não funcionou, você pode ajudar?",declined_card_payment,pagamento_do_cartão_recusado
+1826,"My card was rejected at the store for some reason, can you look into this for me?","Meu cartão foi recusado na loja por algum motivo, você pode verificar isso para mim?",declined_card_payment,pagamento_do_cartão_recusado
+1827,Please explain why my card was declined?,"Por favor, explique por que meu cartão foi recusado?",declined_card_payment,pagamento_do_cartão_recusado
+1828,"Hello, I am facing the issue with my new card as payments are declining again and again. Please help me in this issue.","Olá, estou enfrentando o problema com meu novo cartão, pois os pagamentos estão sendo recusados repetidamente. Por favor, me ajude com esse problema.",declined_card_payment,pagamento_do_cartão_recusado
+1829,Do you know why my card payment is declined?,Você sabe por que meu pagamento com cartão foi recusado?,declined_card_payment,pagamento_do_cartão_recusado
+1830,Why was my Payment declined,Por que meu pagamento foi recusado?,declined_card_payment,pagamento_do_cartão_recusado
+1831,They declined my card payment.,Meu pagamento com o cartão foi recusado.,declined_card_payment,pagamento_do_cartão_recusado
+1832,Why has my card payment been declined?,Por que meu pagamento com cartão foi recusado?,declined_card_payment,pagamento_do_cartão_recusado
+1833,"I finally got my new card and was very excited to use it today. However, my payment kept declining. What is happening?","Finalmente recebi meu novo cartão e estava muito animado para usá-lo hoje. No entanto, meu pagamento continuava sendo recusado. O que está acontecendo?",declined_card_payment,pagamento_do_cartão_recusado
+1834,My card payment did not complete.,Meu pagamento com cartão não foi concluído.,declined_card_payment,pagamento_do_cartão_recusado
+1835,My card didn't work in one of the shops.,Meu cartão não funcionou em uma das lojas.,declined_card_payment,pagamento_do_cartão_recusado
+1836,Card payment declined?,Pagamento com cartão recusado?,declined_card_payment,pagamento_do_cartão_recusado
+1837,"I tried using my card and it kept getting declined, Why?",Eu tentei usar meu cartão e ele continuava sendo recusado. Por quê?,declined_card_payment,pagamento_do_cartão_recusado
+1838,How do you fix my card payment?,Como você conserta o pagamento do meu cartão?,declined_card_payment,pagamento_do_cartão_recusado
+1839,Why do you keep declining my payment? I tried several times already with this card and it's just not working,Por que você continua recusando meu pagamento? Eu já tentei várias vezes com este cartão e simplesmente não está funcionando.,declined_card_payment,pagamento_do_cartão_recusado
+1840,"I did transfer, why is it pending","Eu fiz a transferência, por que está pendente?",pending_transfer,transferência_pendente
+1841,How long for money transfer to show?,Quanto tempo para a transferência de dinheiro aparecer?,pending_transfer,transferência_pendente
+1842,Why is my transfer not done yet?,Por que minha transferência ainda não foi feita?,pending_transfer,transferência_pendente
+1843,I have a pending transfer,Eu tenho uma transferência pendente.,pending_transfer,transferência_pendente
+1844,I am waiting for a pending money transfer to process.,Estou aguardando o processamento de uma transferência de dinheiro pendente.,pending_transfer,transferência_pendente
+1845,i transfered however its still pending,"Fiz uma transferência, mas ela ainda está pendente.",pending_transfer,transferência_pendente
+1846,I have a transfer that's pending and wanted to know how long it is going to take to process?,Eu tenho uma transferência pendente e gostaria de saber quanto tempo vai levar para processá-la?,pending_transfer,transferência_pendente
+1847,So the transfer finally worked but now it's been pending for quite a long time. How long do you expect me to wait for it? It's quite urgent,"Então, a transferência finalmente foi processada, porém agora está pendente há bastante tempo. Quanto tempo vocês estimam que eu precise esperar até que seja concluída? É algo urgente e preciso de uma solução o quanto antes.",pending_transfer,transferência_pendente
+1848,I had made a transfer but its still pending.,"Eu fiz uma transferência, mas ainda está pendente.",pending_transfer,transferência_pendente
+1849,I submitted my transfer but it has been pending for quite a while and I was wondering what takes so long? why hasn't it completed,"Enviei minha transferência, mas ela continua pendente há algum tempo. Gostaria de saber o que está causando essa demora e por que ainda não foi concluída.",pending_transfer,transferência_pendente
+1850,How can I speed up a transfer? Mine is pending.,Como posso acelerar uma transferência? A minha está pendente..,pending_transfer,transferência_pendente
+1851,How long can an EU transfer take?,Quanto tempo pode levar uma transferência da UE?,pending_transfer,transferência_pendente
+1852,My transfer is still coming up as pending.,Minha transferência ainda está aparecendo como pendente.,pending_transfer,transferência_pendente
+1853,I'm trying to transfer money to another country. It's just pending and not sending. My account details are correct. Please help me.,"Estou tentando transferir dinheiro para outro país. Está apenas pendente e não está enviando. Os dados da minha conta estão corretos. Por favor, me ajude.",pending_transfer,transferência_pendente
+1854,My transfer is still pending and I know the account numbers are correct. Please help.,"Minha transferência ainda está pendente e eu sei que os números das contas estão corretos. Por favor, ajude.",pending_transfer,transferência_pendente
+1855,"I transferred money yesterday, but it still isn't available?","Eu transferi dinheiro ontem, mas ainda não está disponível?",pending_transfer,transferência_pendente
+1856,How long does a transfer stay pending?,Quanto tempo uma transferência fica pendente?,pending_transfer,transferência_pendente
+1857,How long do transfer pend for?,Por quanto tempo as transferências ficam pendentes?,pending_transfer,transferência_pendente
+1858,Why hasn't my transfer gone through yet?,Por que minha transferência ainda não foi concluída?,pending_transfer,transferência_pendente
+1859,When will the transfer go through?,Quando a transferência será concluída?,pending_transfer,transferência_pendente
+1860,Please explain why the transfers shows up as pending?,"Por favor, explique por que as transferências aparecem como pendentes?",pending_transfer,transferência_pendente
+1861,"I double checked that I have the correct account details , they're right for sure. Transfer is still pending since forever. What should be done now?","Conferi mais de uma vez que os dados da conta estão corretos e tenho certeza disso. Ainda assim, a transferência está pendente há bastante tempo. O que deve ser feito agora?",pending_transfer,transferência_pendente
+1862,When will my transfer go through?,Quando minha transferência será concluída?,pending_transfer,transferência_pendente
+1863,What is the cause that the transfer shows as pending?,Qual é a causa de a transferência aparecer como pendente?,pending_transfer,transferência_pendente
+1864,When will the transfer be completed?,Quando a transferência será concluída?,pending_transfer,transferência_pendente
+1865,Pending transfer?,Transferência pendente?,pending_transfer,transferência_pendente
+1866,"I would like to know why my payment is still pending, can you help?","Eu gostaria de saber por que meu pagamento ainda está pendente, você pode me ajudar?",pending_transfer,transferência_pendente
+1867,Someone transferred money to me and it doesn't show,Alguém transferiu dinheiro para mim e não aparece.,pending_transfer,transferência_pendente
+1868,How long does a transfer take to be confirmed?,Quanto tempo leva para uma transferência ser confirmada?,pending_transfer,transferência_pendente
+1869,I made a transfer 12 hours ago. Why is it still listed as pending?,Fiz uma transferência há 12 horas. Por que ainda está listada como pendente?,pending_transfer,transferência_pendente
+1870,"Why does my transfer say ""pending""?","Por que minha transferência está com status ""pendente""?",pending_transfer,transferência_pendente
+1871,How long can I expect a transfer to pend for?,Quanto tempo posso esperar que uma transferência fique pendente?,pending_transfer,transferência_pendente
+1872,For how long will my transfer be pending?,Por quanto tempo minha transferência ficará pendente?,pending_transfer,transferência_pendente
+1873,Transferring money in 2018 to another country shouldn't take this long. My transfer has been pending for too long. I verified my account details are correct.,Transferir dinheiro em 2018 para outro país não deveria demorar tanto. Minha transferência está pendente há muito tempo. Verifiquei que os detalhes da minha conta estão corretos.,pending_transfer,transferência_pendente
+1874,Why is a money transfer not showing?,Por que uma transferência de dinheiro não está aparecendo?,pending_transfer,transferência_pendente
+1875,The transfer is coming up as pending the payment is due today. Will I be charged a fee?,"A transferência aparece como pendente, sendo que o pagamento vence hoje. Serei cobrada por alguma taxa?",pending_transfer,transferência_pendente
+1876,I am still waiting for a money transfer to show,Ainda estou esperando que uma transferência de dinheiro apareça.,pending_transfer,transferência_pendente
+1877,My transfer hasn't gone through yet.,Minha transferência ainda não foi processada.,pending_transfer,transferência_pendente
+1878,I am confused as to why my transfer could still be pending.,Estou confuso sobre por que minha transferência ainda pode estar pendente.,pending_transfer,transferência_pendente
+1879,How long does it take for a money transfer to show?,Quanto tempo leva para uma transferência de dinheiro aparecer?,pending_transfer,transferência_pendente
+2040,What is the number of days I have to wait for my Europe transfer?,Qual é o número de dias que eu tenho que esperar pela minha transferência para a Europa?,transfer_timing,tempo_de_transferência
+2041,What is the wait time for a transfer from the US?,Qual é o tempo de espera para uma transferência dos EUA?,transfer_timing,tempo_de_transferência
+2042,I need a fast transfer from China? How fast will it be?,Eu preciso de uma transferência rápida da China? Quão rápida será?,transfer_timing,tempo_de_transferência
+2043,how soon will I see the transfer in my account?,Quanto tempo até que eu veja a transferência na minha conta?,transfer_timing,tempo_de_transferência
+2044,How many days does it take until funds are in my account?,Quantos dias leva até que os fundos estejam na minha conta?,transfer_timing,tempo_de_transferência
+2045,How long until my transfer goes through?,Quanto tempo até a minha transferência ser processada?,transfer_timing,tempo_de_transferência
+2046,Do transfers from Europe take longer?,As transferências da Europa demoram mais?,transfer_timing,tempo_de_transferência
+2047,What is the fastest that I can make a transfer?,Qual é a forma mais rápida de fazer uma transferência?,transfer_timing,tempo_de_transferência
+2048,how long dies it take for transfers to reflect on my balance,Quanto tempo leva para as transferências aparecerem no meu saldo?,transfer_timing,tempo_de_transferência
+2049,"If I started the Bank transfer from Europe, how long will the process take to complete?","Se eu iniciar a transferência bancária da Europa, quanto tempo o processo levará para ser concluído?",transfer_timing,tempo_de_transferência
+2050,How long until the money is in my account?,Quanto tempo até o dinheiro estar na minha conta?,transfer_timing,tempo_de_transferência
+2051,When will a transfer reach my account?,Quando a transferência chegará à minha conta?,transfer_timing,tempo_de_transferência
+2052,When should I expect to see my transfer hit my account?,Quando devo esperar que minha transferência caia na minha conta?,transfer_timing,tempo_de_transferência
+2053,Will my transfer immediately show up in my account?,A transferência aparecerá imediatamente na minha conta?,transfer_timing,tempo_de_transferência
+2054,"If I need to do a quick transfer from China, how long should I expect the transfer to take?","Se eu precisar fazer uma transferência rápida da China, quanto tempo devo esperar que a transferência leve?",transfer_timing,tempo_de_transferência
+2055,When does the money get transferred to my account,Quando o dinheiro será transferido para a minha conta?,transfer_timing,tempo_de_transferência
+2056,How long do i have to wait for a transfer to reach my account?,Quanto tempo eu tenho que esperar para que uma transferência chegue na minha conta?,transfer_timing,tempo_de_transferência
+2057,How long does it take for funds to come through the US to my account?,Quanto tempo leva para os fundos chegarem dos EUA à minha conta?,transfer_timing,tempo_de_transferência
+2058,How long is my Europe transfer wait?,Quanto tempo é a espera pelo meu traslado na Europa?,transfer_timing,tempo_de_transferência
+2059,How many days does a transfer from the US take?,Quantos dias leva uma transferência dos EUA?,transfer_timing,tempo_de_transferência
+2060,How long do I have to wait for a transfer from the US?,Quanto tempo eu tenho que esperar por uma transferência dos EUA?,transfer_timing,tempo_de_transferência
+2061,How long is the wait for a US transfer?,Qual é o tempo de espera para uma transferência dos EUA?,transfer_timing,tempo_de_transferência
+2062,How many days until the money will be in my account?,Quantos dias até o dinheiro estar na minha conta?,transfer_timing,tempo_de_transferência
+2063,How long does it take for a transfer?,Quanto tempo leva para uma transferência?,transfer_timing,tempo_de_transferência
+2064,What is the time frame for a transfer from the US?,Qual é o prazo para uma transferência dos EUA?,transfer_timing,tempo_de_transferência
+2065,when will i receive a US transfer,Quando vou receber uma transferência dos EUA?,transfer_timing,tempo_de_transferência
+2066,Approximately how long will an urgent transfer from China take?,Aproximadamente quanto tempo levará uma transferência urgente da China?,transfer_timing,tempo_de_transferência
+2067,"I initiated a Bank transfer form Europe, how long will this take?","Eu iniciei uma transferência bancária da Europa, quanto tempo isso vai levar?",transfer_timing,tempo_de_transferência
+2068,How long does it take to process transfers from Europe?,Quanto tempo leva para processar transferências da Europa?,transfer_timing,tempo_de_transferência
+2069,How long does a funds transfer take from one back to another?,Quanto tempo leva uma transferência de fundos de um banco para outro?,transfer_timing,tempo_de_transferência
+2070,What would the approximate delivery date be if I transferred something urgently to China?,Qual seria a data aproximada de entrega se eu transferisse algo urgentemente para a China?,transfer_timing,tempo_de_transferência
+2071,I have to transfer something to China as fast as I can. How long will it take to arrive in China?,Eu tenho que transferir algo para a China o mais rápido que eu puder. Quanto tempo vai levar para chegar na China?,transfer_timing,tempo_de_transferência
+2072,How long to I have to wait for a transfer to reach my account?,Quanto tempo tenho que esperar para que uma transferência chegue à minha conta?,transfer_timing,tempo_de_transferência
+2073,How long is it going to take for my funds to show in my account?,Quanto tempo vai levar para meus fundos aparecerem na minha conta?,transfer_timing,tempo_de_transferência
+2074,"How long does a transfer take from the point it's sent, to the point it arrives in my account?",Quanto tempo leva uma transferência desde o momento em que é enviada até o momento em que chega à minha conta?,transfer_timing,tempo_de_transferência
+2075,How long will it take for the transfer to reach my account?,Quanto tempo levará para a transferência chegar na minha conta?,transfer_timing,tempo_de_transferência
+2076,If my transfer is from Europe how long will it take?,"Se minha transferência for da Europa, quanto tempo levará?",transfer_timing,tempo_de_transferência
+2077,There is an important thing from China that I need to transfer. Approximately how long will this take?,Há uma coisa importante da China que eu preciso transferir. Aproximadamente quanto tempo isso levará?,transfer_timing,tempo_de_transferência
+2078,How long does a transfer take from china?,Quanto tempo leva uma transferência da China?,transfer_timing,tempo_de_transferência
+2079,When will money be available in my account?,Quando o dinheiro estará disponível na minha conta?,transfer_timing,tempo_de_transferência
+2080,I think my card payment has been stopped,Acho que meu pagamento com cartão foi interrompido.,reverted_card_payment?,pagamento_cartão_revertido?
+2081,My card payment was reverted. Why?,O pagamento do meu cartão foi revertido. Por quê?,reverted_card_payment?,pagamento_cartão_revertido?
+2082,the app reverted my payment,o aplicativo reverteu meu pagamento.,reverted_card_payment?,pagamento_cartão_revertido?
+2083,My card payment was cancelled.,Meu pagamento com cartão foi cancelado.,reverted_card_payment?,pagamento_cartão_revertido?
+2084,Why was my payment cancelled?,Por que meu pagamento foi cancelado?,reverted_card_payment?,pagamento_cartão_revertido?
+2085,I made a payment but the app reverted the payment.,"Eu fiz um pagamento, mas o aplicativo reverteu o pagamento.",reverted_card_payment?,pagamento_cartão_revertido?
+2086,My payment was reverted by the app,Meu pagamento foi revertido pelo aplicativo.,reverted_card_payment?,pagamento_cartão_revertido?
+2087,"Hello, My money went through for my purchase but now I got contacted from the seller noting that they didn't receive it. Then the money was returned to my account and I'm not sure why this occurred. So if you can resolve this issue please.","Olá, efetuei o pagamento para a minha compra, mas o vendedor me contatou informando que não recebeu o valor. Em seguida, o dinheiro retornou à minha conta, e não entendi por que isso aconteceu. Poderiam, por favor, me ajudar a resolver esse problema?",reverted_card_payment?,pagamento_cartão_revertido?
+2088,Please explain to me the circumstances in which my card payment would be reverted?,"Por favor, explique-me as circunstâncias em que o pagamento com meu cartão seria revertido?",reverted_card_payment?,pagamento_cartão_revertido?
+2089,Why has my card payment been cancelled?,Por que meu pagamento com cartão foi cancelado?,reverted_card_payment?,pagamento_cartão_revertido?
+2090,What do I do if it says my card payment has been cancelled?,O que devo fazer se disser que o pagamento do meu cartão foi cancelado?,reverted_card_payment?,pagamento_cartão_revertido?
+2091,I'm not sure why my account has been refunded a payment for an item I've already received about 2 weeks ago. Can you please tell me what is going on?,Não tenho certeza do porquê de minha conta ter sido reembolsada por um pagamento de um item que já recebi há cerca de 2 semanas. Você pode me dizer o que está acontecendo?,reverted_card_payment?,pagamento_cartão_revertido?
+2092,My card is being declined for a purchase. I bought items before and the card worked. Do you know what the problem is?,Meu cartão está sendo recusado para uma compra. Eu comprei itens antes e o cartão funcionou. Você sabe qual é o problema?,reverted_card_payment?,pagamento_cartão_revertido?
+2093,Can you tell my why my card payment has been reverted.,Você pode me dizer por que o pagamento do meu cartão foi revertido?,reverted_card_payment?,pagamento_cartão_revertido?
+2094,why did the app refuse to make an approved payment,por que o aplicativo se recusou a realizar um pagamento aprovado,reverted_card_payment?,pagamento_cartão_revertido?
+2095,Do you know why my card payment was reverted?,Você sabe por que meu pagamento com cartão foi revertido?,reverted_card_payment?,pagamento_cartão_revertido?
+2096,My credit card cancelled a payment for a purchase.,Meu cartão de crédito cancelou um pagamento por uma compra.,reverted_card_payment?,pagamento_cartão_revertido?
+2097,Why was my payment reversed?,Por que meu pagamento foi revertido?,reverted_card_payment?,pagamento_cartão_revertido?
+2098,I have a payment listed as cancelled.,Eu tenho um pagamento listado como cancelado.,reverted_card_payment?,pagamento_cartão_revertido?
+2099,I think my card payment had been return,Acho que meu pagamento com cartão foi retornado.,reverted_card_payment?,pagamento_cartão_revertido?
+2100,I was contacted by a seller with a message that they never received my money. I am 100% sure it was taken from my account so I definitely need this sorted out soon.,"Fui contatado por um vendedor com uma mensagem de que eles nunca receberam meu dinheiro. Estou 100% certo de que foi retirado da minha conta, então definitivamente preciso que isso seja resolvido logo.",reverted_card_payment?,pagamento_cartão_revertido?
+2101,what happens to the funds if a merchant refuses the payment,o que acontece com os fundos se um comerciante recusar o pagamento.,reverted_card_payment?,pagamento_cartão_revertido?
+2102,"I am attempting to make a purchase online, but my card is not working. I know there are funds available, is this an issue on the banks end?","Estou tentando fazer uma compra online, mas meu cartão não está funcionando. Eu sei que há fundos disponíveis, é um problema do banco?",reverted_card_payment?,pagamento_cartão_revertido?
+2103,Why was my card payment cancelled?,Por que meu pagamento com cartão foi cancelado?,reverted_card_payment?,pagamento_cartão_revertido?
+2104,Why has my card payment been reverted?,Por que meu pagamento com cartão foi revertido?,reverted_card_payment?,pagamento_cartão_revertido?
+2105,"There must be an issue, why has my card been cancelled?","Deve haver um problema, por que meu cartão foi cancelado?",reverted_card_payment?,pagamento_cartão_revertido?
+2106,I bought something and the money appeared back into my account? Why?,Comprei algo e o dinheiro apareceu de volta na minha conta? Por quê?,reverted_card_payment?,pagamento_cartão_revertido?
+2107,My account shows the card payment cancelled.,Minha conta mostra que o pagamento do cartão foi cancelado.,reverted_card_payment?,pagamento_cartão_revertido?
+2108,"I'm not sure why my card payment was cancelled, can you find out why?","Não tenho certeza do porquê meu pagamento com cartão foi cancelado, você pode descobrir por quê?",reverted_card_payment?,pagamento_cartão_revertido?
+2109,What is the reason that my card payment was cancelled?,Qual é a razão pela qual meu pagamento com cartão foi cancelado?,reverted_card_payment?,pagamento_cartão_revertido?
+2110,"Hi, I would like to file a claim for an inquiry. I am a frequent customer of the company in question and have never had any issue with my purchases, payments, or otherwise. However, the price deducted for an item I purchased a couple of weeks ago has been returned to my checking account. Was there an issue with my payment? The item has already been delivered to me.","Oi, gostaria de registrar uma reclamação sobre uma consulta. Sou um cliente frequente da empresa em questão e nunca tive problemas com minhas compras, pagamentos ou algo assim. No entanto, o valor descontado por um item que comprei há algumas semanas foi devolvido à minha conta corrente. Houve algum problema com meu pagamento? O item já foi entregue para mim.",reverted_card_payment?,pagamento_cartão_revertido?
+2111,Why was my card payment reverted?,Por que meu pagamento com cartão foi revertido?,reverted_card_payment?,pagamento_cartão_revertido?
+2112,Why does the app revert a payment?,Por que o aplicativo reverte um pagamento?,reverted_card_payment?,pagamento_cartão_revertido?
+2113,I did a payment but the app reverted it,"Eu fiz um pagamento, mas o aplicativo o reverteu.",reverted_card_payment?,pagamento_cartão_revertido?
+2114,What happens if a merchant doesn't accept a payment?,O que acontece se um comerciante não aceitar um pagamento?,reverted_card_payment?,pagamento_cartão_revertido?
+2115,There was a canceled payment for my card.,Houve um pagamento cancelado para o meu cartão.,reverted_card_payment?,pagamento_cartão_revertido?
+2116,My transaction to pay for an item was returned to my account.,Minha transação para pagar um item foi devolvida para minha conta.,reverted_card_payment?,pagamento_cartão_revertido?
+2117,Someone stopped my payment,Alguém parou meu pagamento.,reverted_card_payment?,pagamento_cartão_revertido?
+2118,"If my card payment is cancelled, what should I do?","Se o pagamento com meu cartão for cancelado, o que devo fazer?",reverted_card_payment?,pagamento_cartão_revertido?
+2119,Why has payment been returned?,Por que o pagamento foi devolvido?,reverted_card_payment?,pagamento_cartão_revertido?
+2160,I've tried numerous times to submit a transfer of funds. Why isn't it going through?,Eu tentei inúmeras vezes enviar uma transferência de fundos. Por que não está sendo concluída?,beneficiary_not_allowed,beneficiário_não_permitido
+2161,I've transferred money before without issue but now I am encountering an error stating that it isn't possible. Why is that?,"Eu já transferi dinheiro antes sem problemas, mas agora estou encontrando um erro que diz que não é possível. Por que isso?",beneficiary_not_allowed,beneficiário_não_permitido
+2162,I am not able to do a transfer to an account,Não consigo fazer uma transferência para uma conta.,beneficiary_not_allowed,beneficiário_não_permitido
+2163,I was unable to make a transfer to another account.,Não consegui fazer uma transferência para outra conta.,beneficiary_not_allowed,beneficiário_não_permitido
+2164,I had a transfer blocked,Eu tive uma transferência bloqueada.,beneficiary_not_allowed,beneficiário_não_permitido
+2165,Can you please help me with this exchange? I am trying to get crypto and the app won't let me.,Você pode me ajudar com essa troca? Estou tentando comprar cripto e o aplicativo não está me deixando..,beneficiary_not_allowed,beneficiário_não_permitido
+2166,How do I do a successful transfer to an account?,Como faço uma transferência bem-sucedida para uma conta?,beneficiary_not_allowed,beneficiário_não_permitido
+2167,Why did I get a message saying that my transfer is not possible? I have done this before no problem. Please fix.,"Por que recebi uma mensagem dizendo que minha transferência não é possível? Já fiz isso antes sem problemas. Por favor, conserte.",beneficiary_not_allowed,beneficiário_não_permitido
+2168,"Hey I want to buy some crypto but the app doesn't allow me to! What's the issue, I really want to exchange this","Oi, quero comprar algumas criptos, mas o aplicativo não me deixa! Qual é o problema? Eu realmente quero trocar isso.",beneficiary_not_allowed,beneficiário_não_permitido
+2169,I tried to transfer money but it said it wasn't possible? I've done this before and it worked why isn't it working now?,"Eu tentei transferir dinheiro, mas disse que não era possível? Eu fiz isso antes e funcionou, por que não está funcionando agora?",beneficiary_not_allowed,beneficiário_não_permitido
+2170,Why can't I transfer to a beneficiary?,Por que não posso transferir para um beneficiário?,beneficiary_not_allowed,beneficiário_não_permitido
+2171,I am having problems transferring to a beneficiary.,Estou tendo problemas para transferir para um beneficiário.,beneficiary_not_allowed,beneficiário_não_permitido
+2172,What's the deal with no cryptocurrency on your app?,Qual é o problema de não ter criptomoeda no seu app?,beneficiary_not_allowed,beneficiário_não_permitido
+2173,Why isn't my transfer not going through? I keep getting an error message.,Por que minha transferência não está sendo processada? Continuo recebendo uma mensagem de erro.,beneficiary_not_allowed,beneficiário_não_permitido
+2174,What are the rules for transferring to a beneficiary?,Quais são as regras para transferir para um beneficiário?,beneficiary_not_allowed,beneficiário_não_permitido
+2175,Can I transfer money to a beneficiery?,Posso transferir dinheiro para um beneficiário?,beneficiary_not_allowed,beneficiário_não_permitido
+2176,I have tried transferring money numerous times. All I keep getting is an error message. Can you tell me what is going on and how this van be fixed?,Eu tentei transferir dinheiro várias vezes. Tudo o que continuo recebendo é uma mensagem de erro. Você pode me dizer o que está acontecendo e como isso pode ser corrigido?,beneficiary_not_allowed,beneficiário_não_permitido
+2177,I have a cryptocurrency exchange that won't go through. Please help me process it.,"Eu tenho uma troca de criptomoeda que não está sendo processada. Por favor, me ajude a processá-la.",beneficiary_not_allowed,beneficiário_não_permitido
+2178,Why wasn't I able to transfer to another account?,Por que eu não consegui transferir para outra conta?,beneficiary_not_allowed,beneficiário_não_permitido
+2179,The money would not transfer to a beneficiary.,O dinheiro não seria transferido para um beneficiário.,beneficiary_not_allowed,beneficiário_não_permitido
+2180,How come I'm not allowed to transfer funds right now? I just keep getting an error message.,Por que não posso transferir fundos agora? Eu só continuo recebendo uma mensagem de erro.,beneficiary_not_allowed,beneficiário_não_permitido
+2181,I couldn't do a transfer to an account,Eu não consegui fazer uma transferência para uma conta.,beneficiary_not_allowed,beneficiário_não_permitido
+2182,A transfer to an account was not allowed,Uma transferência para uma conta não foi permitida.,beneficiary_not_allowed,beneficiário_não_permitido
+2183,Why did I receive an error message saying that my transfer was not possible?,Por que recebi uma mensagem de erro dizendo que minha transferência não era possível?,beneficiary_not_allowed,beneficiário_não_permitido
+2184,Explain why I can't do a transfer to a beneficiary.,Explique por que eu não posso fazer uma transferência para um beneficiário.,beneficiary_not_allowed,beneficiário_não_permitido
+2185,My transfer to beneficiary didn't go through,Minha transferência para o beneficiário não foi concluída.,beneficiary_not_allowed,beneficiário_não_permitido
+2186,Why isn't my transfer going through? I get a message saying it's not possible. I've had no issues in the past.,Por que minha transferência não está sendo concluída? Recebo uma mensagem dizendo que não é possível. Não tive problemas no passado.,beneficiary_not_allowed,beneficiário_não_permitido
+2187,I couldn't make a transfer to a beneficiary!,Não consegui fazer uma transferência para um beneficiário!,beneficiary_not_allowed,beneficiário_não_permitido
+2188,"My beneficiary has been denied, is this normal?","Meu beneficiário foi negado, isso é normal?",beneficiary_not_allowed,beneficiário_não_permitido
+2189,I am trying to exchange crypto and it's not working. Tell me how to fix this.,Estou tentando trocar cripto e não está funcionando. Diga-me como corrigir isso.,beneficiary_not_allowed,beneficiário_não_permitido
+2190,The account transfer I was trying to do failed.,A transferência de conta que eu estava tentando fazer falhou.,beneficiary_not_allowed,beneficiário_não_permitido
+2191,"My beneficiary is not allowed, please may I have answer as to why this is?","Meu beneficiário não é permitido, por favor, posso ter uma resposta sobre o porquê disso?",beneficiary_not_allowed,beneficiário_não_permitido
+2192,Why couldn't I do a transfer to a beneficiary?,Por que eu não consegui fazer uma transferência para um beneficiário?,beneficiary_not_allowed,beneficiário_não_permitido
+2193,Why would i not be able to do a transfer to a beneficiary?,Por que eu não conseguiria fazer uma transferência para um beneficiário?,beneficiary_not_allowed,beneficiário_não_permitido
+2194,I want to transfer money to a beneficiery. Why can't I?,Eu quero transferir dinheiro para um beneficiário. Por que não posso?,beneficiary_not_allowed,beneficiário_não_permitido
+2195,Can you help with a transfer to an account,Você pode ajudar com uma transferência para uma conta?,beneficiary_not_allowed,beneficiário_não_permitido
+2196,why isnt my account allowing transfers,Por que minha conta não está permitindo transferências?,beneficiary_not_allowed,beneficiário_não_permitido
+2197,"I want to buy cryptocurrency, but your app doesn't let me. Why?","Quero comprar criptomoeda, mas seu aplicativo não me deixa. Por quê?",beneficiary_not_allowed,beneficiário_não_permitido
+2198,i tried to make a transfer to a beneficiary and it didn't go through,Eu tentei fazer uma transferência para um beneficiário e não foi concluída.,beneficiary_not_allowed,beneficiário_não_permitido
+2199,Why was a transfer to an account not allowed?,Por que uma transferência para uma conta não foi permitida?,beneficiary_not_allowed,beneficiário_não_permitido
+2280,dont understand why transfer failed,não entendo por que a transferência falhou.,failed_transfer,transferência_falha
+2281,Please help me make a transfer. I keep receiving an error and I'm trying to make the initial mortgage payment for a flat I'm buying. What is the deal here?,"Por favor, me ajudem a fazer a transferência. Estou recebendo uma mensagem de erro repetidamente e preciso pagar a primeira parcela do financiamento de um apartamento que estou comprando. O que está acontecendo?",failed_transfer,transferência_falha
+2282,My transfer didn't work,Minha transferência não funcionou.,failed_transfer,transferência_falha
+2283,"Fix your system. I can't make transfers, I've tried like 5 times already.","Conserte seu sistema. Não consigo fazer transferências, já tentei umas 5 vezes.",failed_transfer,transferência_falha
+2284,Tell me why my transfer failed!,Diga-me por que minha transferência falhou!,failed_transfer,transferência_falha
+2285,My transfer did not go through.,Minha transferência não foi concluída.,failed_transfer,transferência_falha
+2286,Why was I not able to complete a transfer?,Por que eu não consegui completar uma transferência?,failed_transfer,transferência_falha
+2287,Can you help me figure out what's happening? I'm trying to transfer money to a friend but it keeps getting returned. I'm not sure what i'm doing wrong.,"Você pode me ajudar a entender o que está acontecendo? Estou tentando transferir dinheiro para um amigo, mas está voltando. Não tenho certeza do que estou fazendo de errado.",failed_transfer,transferência_falha
+2288,Why did my transfer not go through?,Por que minha transferência não foi concluída?,failed_transfer,transferência_falha
+2289,My transfer didn't go through.,Minha transferência não foi concluída.,failed_transfer,transferência_falha
+2290,I could not get my transfer to happen correctly and was wondering why?,Eu não consegui fazer minha transferência acontecer corretamente e estava me perguntando por quê?,failed_transfer,transferência_falha
+2291,how come my transfer didn't work,como assim minha transferência não funcionou?,failed_transfer,transferência_falha
+2292,"I transferred my funds, why did it not go through?","Eu transferi meus fundos, por que não foi concluído?",failed_transfer,transferência_falha
+2293,Why has my transfer failed?,Por que minha transferência falhou?,failed_transfer,transferência_falha
+2294,Why did my transfer fail?,Por que minha transferência falhou?,failed_transfer,transferência_falha
+2295,Why hasn't my transfer been made?,Por que minha transferência não foi realizada?,failed_transfer,transferência_falha
+2296,My transfer will not go through.,Minha transferência não será concluída.,failed_transfer,transferência_falha
+2297,My transfer keeps failing and I just want to transfer the money can you please make it work?,"Minha transferência continua falhando e eu só quero transferir o dinheiro, você pode, por favor, fazer funcionar?",failed_transfer,transferência_falha
+2298,"The transfer keeps failing , I tried to transfer some money to friends this morning but it keeps getting rejected for some reason, Would you please check the issue ?","A transferência continua falhando, tentei transferir um pouco de dinheiro para amigos esta manhã, mas continua sendo recusada por algum motivo. Você poderia verificar o problema, por favor?",failed_transfer,transferência_falha
+2299,Why would a transfer fail?,Por que uma transferência falharia?,failed_transfer,transferência_falha
+2300,What are your policies for card transfers?,Quais são suas políticas para transferências de cartão?,failed_transfer,transferência_falha
+2301,Is the system down? I've been trying to do a transfer and have failed?,O sistema está fora do ar? Estive tentando fazer uma transferência e falhei.,failed_transfer,transferência_falha
+2302,I tried to make a transfer but it failed,"Eu tentei fazer uma transferência, mas falhou.",failed_transfer,transferência_falha
+2303,Why couldn't I complete a transfer?,Por que eu não consegui completar uma transferência?,failed_transfer,transferência_falha
+2304,My transfer appeared not to work.,Minha transferência parece não ter funcionado.,failed_transfer,transferência_falha
+2305,What is stopping my money from transferring?,O que está impedindo a transferência do meu dinheiro?,failed_transfer,transferência_falha
+2306,"Hi, I'm buying a flat and I'm trying to get my mortgage to go though. Every time I check I simply get an error message. Is there any way you can help me get this money transferred over. Thanks!","Oi, estou comprando um apartamento e estou tentando fazer meu financiamento ser aprovado. Toda vez que verifico, recebo apenas uma mensagem de erro. Existe alguma maneira de você me ajudar a transferir esse dinheiro? Obrigado!",failed_transfer,transferência_falha
+2307,My attempted transfer failed.,Minha tentativa de transferência falhou.,failed_transfer,transferência_falha
+2308,"I can not seem to make a successful transfer, can you tell me what I'm doing wrong?","Não consigo fazer uma transferência bem-sucedida, você pode me dizer o que estou fazendo de errado?",failed_transfer,transferência_falha
+2309,"Please help me as i am continuously facing the issue in transferring money to my friends, as all my transactions are getting failed.","Por favor, me ajude, pois estou enfrentando continuamente o problema de transferir dinheiro para meus amigos, já que todas as minhas transações estão falhando.",failed_transfer,transferência_falha
+2310,"I am trying to make a transfer and am unsuccessful, can you please tell me why?","Estou tentando fazer uma transferência e não estou tendo sucesso, você pode me dizer por que?",failed_transfer,transferência_falha
+2311,My transfer did not seem to work.,Minha transferência não pareceu funcionar.,failed_transfer,transferência_falha
+2312,"I've now been trying to do a really standard transfer 5 times already. What's going on, is your system broken or something?!",Já tentei fazer uma transferência bem simples cinco vezes. O que está acontecendo? Será que o sistema de vocês está com algum problema ou algo do tipo?!,failed_transfer,transferência_falha
+2313,help me with my transfer,ajude-me com a minha transferência.,failed_transfer,transferência_falha
+2314,Says my transfer can't be completed?,Diz que minha transferência não pode ser concluída?,failed_transfer,transferência_falha
+2315,can you tell me why my transfer failed?,Você pode me dizer por que minha transferência falhou?,failed_transfer,transferência_falha
+2316,Why didn't my transfer go through?,Por que minha transferência não foi concluída?,failed_transfer,transferência_falha
+2317,I've attempted to do a very standard transfer and have tried 5 times at this point. Can you tell me what the issue is? Is the system down?,Já tentei realizar uma transferência bem simples cinco vezes. Podem me dizer qual é o problema? O sistema está fora do ar?,failed_transfer,transferência_falha
+2318,Can you provide a reason as to why my transfer did not work?,Você pode fornecer uma razão pela qual minha transferência não funcionou?,failed_transfer,transferência_falha
+2319,I tried to transfer money and it did not work.,Eu tentei transferir dinheiro e não funcionou.,failed_transfer,transferência_falha
+2640,The app denied my topped up.,O aplicativo negou meu recarregado.,top_up_failed,recarga_falha
+2641,"Heyy I tried to top up with my card today but it failed! I just got the couple days before but it has worked last time. What's going on, can you double check please?","Oi, tentei recarregar com meu cartão hoje, mas falhou! Acabei de receber o cartão há alguns dias, mas funcionou da última vez. O que está acontecendo? Você pode verificar, por favor?",top_up_failed,recarga_falha
+2642,I have a top up that didn't go through. Why?,Eu tenho uma recarga que não foi concluída. Por quê?,top_up_failed,recarga_falha
+2643,"So, I tried topping up my card for the today. Unfortunately, it failed. A couple of days back I used it and it works fine. Can you double check and tell me what's going on?","Então, eu tentei recarregar meu cartão hoje. Infelizmente, falhou. Alguns dias atrás eu o usei e funcionou bem. Você pode verificar e me dizer o que está acontecendo?",top_up_failed,recarga_falha
+2644,Why did the app deny my top up?,Por que o aplicativo negou meu recarga?,top_up_failed,recarga_falha
+2645,please tell me why my top-up failed.,"por favor, me diga por que meu crédito não foi adicionado.",top_up_failed,recarga_falha
+2646,My top-up isn't working.,Meu recarregamento não está funcionando.,top_up_failed,recarga_falha
+2647,I attempted to top up but the app denied it.,"Tentei recarregar, mas o aplicativo não permitiu.",top_up_failed,recarga_falha
+2648,What reason did my top-up fail for?,Por que minha recarga falhou?,top_up_failed,recarga_falha
+2649,Why didn`t my topup go through?,Por que meu crédito não foi processado?,top_up_failed,recarga_falha
+2650,How can I check to see if my top-up worked?,Como posso verificar se minha recarga funcionou?,top_up_failed,recarga_falha
+2651,My top up didn't work.,Minha recarga não funcionou.,top_up_failed,recarga_falha
+2652,My top up failed.,A minha recarga falhou.,top_up_failed,recarga_falha
+2653,Why would my topup not go through?,Por que minha recarga não foi concluída?,top_up_failed,recarga_falha
+2654,Why caused my top up to not work?,Por que a minha recarga não funcionou?,top_up_failed,recarga_falha
+2655,Why did my top up not work?,Por que minha recarga não funcionou?,top_up_failed,recarga_falha
+2656,Why was my top-up unsuccessful?,Por que minha recarga não foi bem-sucedida?,top_up_failed,recarga_falha
+2657,My funding to my card didn't go through.,Meu financiamento para minha cartão não foi concluído.,top_up_failed,recarga_falha
+2658,I need to know why my credit card was declined for top up? What is the deal here and why did it not go through?,Eu preciso saber por que meu cartão de crédito foi recusado para recarga? Qual é o problema aqui e por que não foi processado?,top_up_failed,recarga_falha
+2659,I topped up but the app did not accept it.,"Eu recarreguei, mas o aplicativo não aceitou.",top_up_failed,recarga_falha
+2660,The app denied my top-up,O aplicativo negou minha recarga.,top_up_failed,recarga_falha
+2661,I think my top up did not work,Acho que minha recarga não funcionou.,top_up_failed,recarga_falha
+2662,My top up was denied in the app.,Minha recarga foi negada no app.,top_up_failed,recarga_falha
+2663,Can you tell me if my pop-up went through?,Você pode me dizer se minha recarga foi enviado?,top_up_failed,recarga_falha
+2664,can you check why I wasn't able to top up?,Você pode verificar por que não consegui recarregar?,top_up_failed,recarga_falha
+2665,How did my top-up fail?,Por que meu carregamento falhou?,top_up_failed,recarga_falha
+2666,"My top-up failed, WHY?","Meu reabastecimento falhou, POR QUÊ?.",top_up_failed,recarga_falha
+2667,I tried to top up. Why was it denied?,Eu tentei recarregar. Por que foi negado?,top_up_failed,recarga_falha
+2668,What's the deal? My card was just denied for top up. Why is it not going through?,Qual é o problema? Meu cartão foi recusado para recarga. Por que não está passando?,top_up_failed,recarga_falha
+2669,I don't think my top up is working correctly,Não acho que minha recarga esteja funcionando corretamente.,top_up_failed,recarga_falha
+2670,The app won't let me top up my account,O app não me deixa recarregar minha conta.,top_up_failed,recarga_falha
+2671,I'm not sure why my top up request was denied,Não tenho certeza de por que meu pedido de recarga foi negado.,top_up_failed,recarga_falha
+2672,Why can't I top up?,Por que não consigo recarregar?,top_up_failed,recarga_falha
+2673,My top-up has failed.,Minha recarga falhou.,top_up_failed,recarga_falha
+2674,Problems with top up,Problemas com recarga.,top_up_failed,recarga_falha
+2675,"I really need money from my card today, but my card is getting declined. Please help!!","Eu realmente preciso de dinheiro do meu cartão hoje, mas meu cartão está sendo recusado. Por favor, ajude!!",top_up_failed,recarga_falha
+2676,How do I know if my top up was unsuccessful?,Como posso saber se meu recarregamento foi malsucedido?,top_up_failed,recarga_falha
+2677,I'm pretty sure my top up failed. How do I fix this?,Estou bastante certo de que minha recarga falhou. Como posso consertar isso?,top_up_failed,recarga_falha
+2678,why isnt top up working,por que o recarregamento não está funcionando,top_up_failed,recarga_falha
+2679,Can you tell me why my top up didn't work?,Você pode me dizer por que minha recarga não funcionou?,top_up_failed,recarga_falha
+2680,I made a transfer a few hours ago from a UK banking account. I do not yet see the transfer. Please check on this for me.,"Fiz uma transferência há algumas horas de uma conta bancária do Reino Unido. Ainda não vejo a transferência. Por favor, verifique isso para mim.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2681,the balance on my account didnt change when i transferred money,o saldo da minha conta não mudou quando eu transferi dinheiro.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2682,How long will it take for my transferred money to show up?,Quanto tempo levará para meu dinheiro transferido aparecer?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2683,Why didn't my balance change after I transferred some money?,Por que meu saldo não mudou depois que transferi um pouco de dinheiro?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2684,When will my balance update after a transfer?,Quando meu saldo será atualizado após uma transferência?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2685,How long does it take for an international transfer into my account?,Quanto tempo leva para uma transferência internacional cair na minha conta?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2686,The amount of time that transfers usually take from a UK account is what?I just completed a transfer and it is not showing up at all. I'm wondering at this point if everything is actually okay.,Qual é o tempo que as transferências geralmente levam de uma conta do Reino Unido? Eu acabei de completar uma transferência e não está aparecendo de forma alguma. Estou me perguntando neste momento se tudo está realmente ok...,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2687,When will my transfer be available in my account.,Quando minha transferência ficará disponível na minha conta?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2688,I didn't get the money I transferred,Eu não recebi o dinheiro que transferi.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2689,I just completed a bank transfer and the balance didn't update,Acabei de concluir uma transferência bancária e o saldo não foi atualizado.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2690,I transferred some money but I think it has gotten lost somewhere.,"Eu transferi algum dinheiro, mas acho que se perdeu em algum lugar.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2691,How long does a UK transfer take?,Quanto tempo leva uma transferência do Reino Unido?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2692,Hello I made a bank transfer couple hours ago from my UK account but it doesn't show up yet. Can you please check if everything is alright with it?,"Olá, fiz uma transferência bancária há algumas horas da minha conta no Reino Unido, mas ainda não aparece. Você pode verificar se está tudo bem com isso?",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2693,I made a transfer and am still waiting.,Fiz uma transferência e ainda estou esperando..,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2694,I made an out of country transfer and it hasn't went through yet.,Eu fiz uma transferência internacional e ela ainda não foi concluída.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2695,"After the transfer, the balance did not update.","Após a transferência, o saldo não foi atualizado.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2696,"Could you please check one of my transfer which i made few hours ago from my UK bank account, as its not showing yet.","Você poderia verificar uma das minhas transferências que fiz há algumas horas da minha conta bancária do Reino Unido, pois ainda não apareceu.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2697,I had cash transferred but the balance did not change.,"Eu transferi dinheiro, mas o saldo não mudou.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2698,I can't see my latest bank transfer,Não consigo ver minha última transferência bancária.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2699,My bank transfer is still not showing up in my account.,A minha transferência bancária ainda não apareceu na minha conta.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2700,I made a transfer and it doesnt' show up in my account.,Eu fiz uma transferência e não aparece na minha conta.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2701,I transferred some money but it is yet to arrive.,"Eu transferi um pouco de dinheiro, mas ainda não chegou.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2702,Why is my balance the same? I processed a transfer.,Por que meu saldo está o mesmo? Eu processei uma transferência.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2703,Why don't I have my transfer?,Por que eu não tenho minha transferência?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2704,Why isn't the transfer on my account showing up?,Por que a transferência na minha conta não está aparecendo?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2705,The money I transferred does not show in the balance.,O dinheiro que transferi não aparece no saldo.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2706,I have completed a transfer but it is not showing up.,"Eu completei uma transferência, mas ela não está aparecendo.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2707,I did a transfer to my account but it doesn't show up,"Fiz uma transferência para a minha conta, mas não aparece.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2708,How long until my transfer will be available to me,Quanto tempo vai levar até que eu possa acessar minha transferência?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2709,Why doesn't it show that I did a balance transfer?,Por que não mostra que eu fiz uma transferência de saldo?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2710,"I made a bank transfer a couple of hours ago from my UK account. It hasn't appeared, can you check to make sure it went through?","Fiz uma transferência bancária há algumas horas da minha conta do Reino Unido. Ela ainda não apareceu, você pode verificar para garantir que foi concluída?",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2711,My transfer is pending.,Minha transferência está pendente.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2712,"Hey, I try to make a bank transfer from my UK account a few hours ago, but it haven't show up yet. Please check my account to make sure everything alright with it?","Oi, eu tentei fazer uma transferência bancária da minha conta no Reino Unido há algumas horas, mas ainda não apareceu. Você pode verificar minha conta para garantir que está tudo bem com ela?",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2713,Where is my transfer from [country]?,Onde está minha transferência de [país]?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2714,I made a bank transfer and my account balance did not show it.,Eu fiz uma transferência bancária e meu saldo não a mostrou.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2715,Where is my money? I transfered it and it isn't in my account.,Onde está meu dinheiro? Eu transferi e não está na minha conta.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2716,I need to know the time frame that is typical for a transfer from a UK account. I just made a transfer and it doesn't appear. I want to make sure everything is okay.,Eu preciso saber qual é o prazo típico para uma transferência de uma conta do Reino Unido. Eu acabei de fazer uma transferência e não aparece. Quero ter certeza de que está tudo bem.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2717,Why doesn't my balance reflect my transfer,Por que meu saldo não reflete minha transferência.,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2718,My account balance has not gone up even though I just transferred money into it,"Meu saldo da conta não aumentou, mesmo eu tendo transferido dinheiro para ela.",balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária
+2719,When will I see my new balance after making my bank transfer?,Quando verei meu novo saldo após fazer minha transferência bancária?,balance_not_updated_after_bank_transfer,saldo_não_atualizado_após_transferência_bancária

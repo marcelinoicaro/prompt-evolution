@@ -1,0 +1,11 @@
+# Copy this file to terraform.tfvars (gitignored) and fill in your values.
+project_id            = "your-gcp-project-id"
+region                = "us-central1"
+monthly_budget_amount = 40
+budget_currency_code  = "USD" # Must match your Cloud Billing Account currency (e.g. USD, BRL)
+
+# Optional: set to enable a GCP Billing Budget alert (requires Billing Account Costs Manager / Admin).
+# billing_account_id = "012345-6789AB-CDEF01"
+
+# Optional: allow your user to impersonate the least-privilege runner SA (no static keys).
+# runner_impersonators = ["user:you@example.com"]

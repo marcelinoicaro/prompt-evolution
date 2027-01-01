@@ -4,7 +4,7 @@
 
 All metrics, prompts, and example-by-example predictions from Phase 2 are archived in sanitized public form under [results/](../results/README.md) (`summary_v2.json` and `test_predictions_v2.json`), allowing independent verification of every table, exact McNemar p-value, pooled bootstrap CI, and routing cost without cloud calls.
 
-- **Pre-registered protocol:** [docs/experiments-v2.md](experiments-v2.md) (locked at `N = 10` per factor for Experiment 2.1 before evaluating `test.csv`).
+- **Protocol & test-set disclosure:** [docs/experiments-v2.md](experiments-v2.md) was written before running Phase 2 tests (locked at `N = 10` per factor for Experiment 2.1). In the automated runner (`scripts/run_v2.py`), each prompt was evaluated on `test.csv` right after generation for crash-proof checkpointing; **no test result was used to create or select any prompt**. Note also that these 479 test rows are the same `test.csv` used in Phase 1, and the protocol and results entered GitHub together in the same commit.
 - **Models:** default classifier `gemini-3.8-flash` (`temperature=0.0`, `thinking_level=LOW`); default optimizer `gemini-helium`; self-reflection optimizer `gemini-3.8-flash` (Exp 2.2); alternate classifier `gemini-helium` (`thinking_level=MINIMAL`, Exp 2.3), via the `google-genai` SDK on Vertex AI with ADC (no API keys).
 - **Phase 1 baselines on `test.csv` (479 examples):** Baseline A = **74.95%** EN / **73.90%** PT-BR; Clean Arm D (`gemini-helium` optimizer) = **77.87%** EN (`77.66% / 80.38% / 75.57%`) / **78.85%** PT-BR (`79.96% / 78.50% / 78.08%`).
 - **Spend:** Phase 2 spent **$40.30 USD** (cumulative project total: **$99.78 / $100.00 USD** across Phase 1 + Phase 2 under conservative standard pricing).
@@ -22,7 +22,7 @@ Baseline A made `16` errors across the 120 rows of `evolution.csv` (EN). We sepa
 | **Factor A** (fixed 8 errors, `temp=0.5`) | **79.96%** | **0.93 pp** | `78.50%–81.63%` | 1,687c |
 | **Factor B** (resampled 8 errors, `temp=0.0`) | **78.89%** | **1.46 pp** | `76.62%–80.79%` | 1,598c |
 
-- **Variance attribution:** *which 8 errors you show the model* produced **2.49× larger variance** (`1.46² / 0.93²`) than stochastic rewriting at `temperature=0.5`.
+- **Variance attribution:** *which 8 errors you show the model* appeared more variable (`1.46² / 0.93² = 2.49×` sample variance ratio), but with only `N = 10` runs per factor a difference of that size is **not statistically significant** (`p ≈ 0.19`, two-sided F-test).
 
 ### Offline Best-of-K Selection on `validation.csv` (2,000 resamples)
 
@@ -33,7 +33,7 @@ Baseline A made `16` errors across the 120 rows of `evolution.csv` (EN). We sepa
 | **Combined** (all 20 candidates) | `90.11%` → **79.43%** (`±1.24`) | `91.45%` → **79.89%** (`±1.44`) | `92.11%` → **80.15%** (`±1.33`) |
 
 - Picking the best of `K = 3–5` rewrites on a **fixed** error sample modestly improved test accuracy (`+0.78 pp`) and narrowed SD (`0.90 → 0.63 pp`).
-- Across **different** error samples (Factor B), selecting on 120 validation rows actually **hurt** test accuracy (`78.89% → 78.20%`) because one candidate (`resamp8_t0_r5`) scored highest on validation (`90.83%`) while scoring lowest on test (`76.62%`). A 120-row validation set is too noisy to reliably rank prompts drawn from different error subsets.
+- Across **different** error samples (Factor B), selecting on 120 validation rows dropped expected test accuracy (`78.89% → 78.20%`)—though that drop depended on a single outlier (`resamp8_t0_r5`: `90.83%` val, `76.62%` test). Excluding that one prompt, Best-of-5 modestly improved Factor B (`79.13% → 79.61%`). This illustrates a concrete risk when ranking candidates on a small 120-row validation set.
 
 ---
 
@@ -57,13 +57,13 @@ Arm D was rerun on the exact same fold-0 error subsets (`seeds 42, 43, 44`), rep
 | `s44` | 91.67% | 76.83% | `[72.8%, 80.4%]` | 0.7687 | 1,970c | `+2.92 pp` (`0.0288`) | `−1.25 pp` (`0.3616`) |
 | **Mean (3 seeds)** | **91.39%** | **78.57%** | — | **0.7856** | **1,807c** | **+4.66 pp** `[+2.23, +7.10]` | **−0.28 pp** `[−1.60, +1.04]` |
 
-- **Takeaway:** You do **not** need a separate stronger optimizer model. `gemini-3.8-flash` reflecting on its own mistakes **outperformed** `gemini-helium` in English (`+2.23 pp`, 95% CI `[+0.97, +3.55]`, reaching `82.88%` on `s43`—the highest test score of the entire project) and **tied** it in Portuguese (`−0.28 pp`, 95% CI `[−1.60, +1.04]`).
+- **Takeaway:** You do **not** need a separate stronger optimizer model—`gemini-3.8-flash` reflecting on its own mistakes **worked just as well as** `gemini-helium`. Note an important caveat on the apparent EN advantage (`+2.23 pp`, pooled fixed-prompt CI `[+0.97, +3.55]`): on `s42`, Flash scored `79.96%` vs. Helium's original `77.66%`, but when Helium generated 10 new rewrites on those exact same 8 errors in Exp 2.1 (Factor A), its mean was also **`79.96%`**. Because the pooled test-item CI does not include rewrite-to-rewrite variance, the EN gap on `s42` likely reflects an unlucky original Helium rewrite rather than Flash systematically beating Helium.
 
 ---
 
 ## 3. Experiment 2.3: Cross-Model Portability (Model Swap to `gemini-helium`)
 
-Baseline A and the Phase 1 Arm D prompts (reflected for `gemini-3.8-flash`) were evaluated **unchanged** on `gemini-helium` (`temperature=0.0`, `thinking_level=MINIMAL`) over `test.csv`.
+Baseline A and the Phase 1 Arm D prompts (originally reflected for `gemini-3.8-flash`) were evaluated **unchanged** on `gemini-helium` (`temperature=0.0`, `thinking_level=MINIMAL`) over `test.csv`.
 
 | Language | Prompt | Test Accuracy (`gemini-helium`) | 95% CI (Wilson) | Macro F1 | Delta vs. Helium Base (`p`) | Original Flash Lift |
 |---|---|---:|---|---:|---:|---:|
@@ -78,38 +78,39 @@ Baseline A and the Phase 1 Arm D prompts (reflected for `gemini-3.8-flash`) were
 | PT-BR | Arm D (`s44`) | 79.75% | `[75.9%, 83.1%]` | 0.7939 | `+4.18 pp` (`0.0017`) | `+4.18 pp` |
 | **PT-BR** | **Arm D Mean** | **80.24%** | — | **0.8006** | **+4.66 pp** `[+2.64, +6.82]` | **+4.94 pp** |
 
-- **Takeaway:** Virtually **100% of the one-shot reflection lift transferred unchanged** to another model (`+2.85 pp` vs. `+2.92 pp` in EN; `+4.66 pp` vs. `+4.94 pp` in PT-BR). The rules learned from real mistakes capture task boundaries rather than Flash-specific quirks.
+- **Takeaway & caveat:** Almost the entire one-shot reflection lift held unchanged on `gemini-helium` (`+2.85 pp` vs. `+2.92 pp` in EN; `+4.66 pp` vs. `+4.94 pp` in PT-BR). **Important caveat:** `gemini-helium` was the optimizer that **wrote** these Arm D prompts in Phase 1, so this confirms the gain holds on the writer model, not yet on a third model unrelated to the optimization process.
 
 ---
 
 ## 4. Experiment 2.4: Clean Labels vs. Unreviewed Labels (`data/draft/evolution.csv`)
 
-Arm D was rerun using errors against the **unreviewed** `data/draft/evolution.csv` (before replacing the 47 questionable rows recorded in `data/decisions.csv`), and evaluated on the untouched official `test.csv`.
+Arm D was rerun using errors against the **unreviewed** `data/draft/evolution.csv` (before replacing **21** questionable evolution rows—the other **26** of the 47 swaps in `data/decisions.csv` were in `validation.csv`), and evaluated on the untouched official `test.csv`.
 
 #### English (EN)
-| Seed | Draft Fold-0 Errors | Validation (clean) | Test Accuracy | 95% CI (Wilson) | Macro F1 | Dirty vs. Base (`p`) | Clean D − Dirty D (`p`) |
+| Seed | Draft Fold-0 Errors (Swapped in 8-Sample) | Validation (clean) | Test Accuracy | 95% CI (Wilson) | Macro F1 | Dirty vs. Base (`p`) | Clean D − Dirty D (`p`) |
 |---|---:|---:|---:|---|---:|---:|---:|
-| `s42` | 16 | 86.67% | 75.16% | `[71.1%, 78.8%]` | 0.7493 | `+0.21 pp` (`1.0000`) | `+2.51 pp` (`0.1189`) |
-| `s43` | 14 | 83.33% | 73.70% | `[69.6%, 77.4%]` | 0.7369 | `−1.25 pp` (`0.4709`) | `+6.68 pp` (`0.0001`) |
-| `s44` | 13 | 85.83% | 75.57% | `[71.5%, 79.2%]` | 0.7534 | `+0.63 pp` (`0.7111`) | `0.00 pp` (`1.0000`) |
+| `s42` | 16 (`2/8`) | 86.67% | 75.16% | `[71.1%, 78.8%]` | 0.7493 | `+0.21 pp` (`1.0000`) | `+2.51 pp` (`0.1189`) |
+| `s43` | 14 (`3/8`) | 83.33% | 73.70% | `[69.6%, 77.4%]` | 0.7369 | `−1.25 pp` (`0.4709`) | `+6.68 pp` (`0.0001`) |
+| `s44` | 13 (`2/8`) | 85.83% | 75.57% | `[71.5%, 79.2%]` | 0.7534 | `+0.63 pp` (`0.7111`) | `0.00 pp` (`1.0000`) |
 | **Mean** | — | **85.28%** | **74.81%** | — | **0.7465** | **−0.14 pp** `[−2.23, +1.95]` | **+3.06 pp** `[+1.32, +4.87]` |
 
 #### Brazilian Portuguese (PT-BR)
-| Seed | Draft Fold-0 Errors | Validation (clean) | Test Accuracy | 95% CI (Wilson) | Macro F1 | Dirty vs. Base (`p`) | Clean D − Dirty D (`p`) |
+| Seed | Draft Fold-0 Errors (Swapped in 8-Sample) | Validation (clean) | Test Accuracy | 95% CI (Wilson) | Macro F1 | Dirty vs. Base (`p`) | Clean D − Dirty D (`p`) |
 |---|---:|---:|---:|---|---:|---:|---:|
-| `s42` | 16 | 90.00% | 78.08% | `[74.2%, 81.6%]` | 0.7784 | `+4.18 pp` (`0.0008`) | `+1.88 pp` (`0.1078`) |
-| `s43` | 15 | 85.83% | 73.49% | `[69.4%, 77.2%]` | 0.7377 | `−0.42 pp` (`0.8974`) | `+5.01 pp` (`0.0015`) |
-| `s44` | 17 | 85.00% | 76.41% | `[72.4%, 80.0%]` | 0.7623 | `+2.51 pp` (`0.0730`) | `+1.67 pp` (`0.2430`) |
+| `s42` | 16 (`2/8`) | 90.00% | 78.08% | `[74.2%, 81.6%]` | 0.7784 | `+4.18 pp` (`0.0008`) | `+1.88 pp` (`0.1078`) |
+| `s43` | 15 (`4/8`) | 85.83% | 73.49% | `[69.4%, 77.2%]` | 0.7377 | `−0.42 pp` (`0.8974`) | `+5.01 pp` (`0.0015`) |
+| `s44` | 17 (`3/8`) | 85.00% | 76.41% | `[72.4%, 80.0%]` | 0.7623 | `+2.51 pp` (`0.0730`) | `+1.67 pp` (`0.2430`) |
 | **Mean** | — | **86.94%** | **75.99%** | — | **0.7595** | **+2.09 pp** `[−0.07, +4.24]` | **+2.85 pp** `[+1.46, +4.31]` |
 
-- **Where the errors concentrated:** Of the 47 swapped rows in `data/decisions.csv`, the most affected draft intents were `declined_transfer` (11), `transfer_not_received_by_recipient` (7), `pending_transfer` (6), `top_up_reverted` (5), `reverted_card_payment?` (5), and `beneficiary_not_allowed` (4). On `test.csv` (EN, mean errors per seed), Dirty Arm D made systematically more errors than Clean Arm D on those exact boundary pairs: `beneficiary_not_allowed → failed_transfer` (`15.7` vs. `12.0`), `reverted_card_payment? → declined_card_payment` (`11.3` vs. `7.0`), `top_up_reverted → top_up_failed` (`12.3` vs. `10.0`), and `pending_transfer → transfer_timing` (`8.7` vs. `6.3`).
-- **Takeaway:** Cleaning 47 training examples did **not** create a harmful distribution mismatch against the untouched `test.csv`—quite the opposite. Reflecting on uncleaned labels **completely erased the gain in English** (`−0.14 pp` vs. Baseline) and **cut it by more than half in Portuguese** (`+2.09 pp`, CI crossing zero). Clean reflection beat dirty reflection by **`+3.06 pp` (`[+1.32, +4.87]`) in EN** and **`+2.85 pp` (`[+1.46, +4.31]`) in PT-BR**.
+- **How few bad labels it took:** Only **21** of the 47 swaps were in `evolution.csv`, and only **2 to 4 of the 8 errors** shown to the optimizer per run were swapped rows—yet all 3 dirty English runs (`73.70%–75.57%`) scored below **all 20** new clean English reflections from Exp 2.1 (`76.62%–81.63%`).
+- **Confusion-pair pattern:** On EN `test.csv` (mean errors per seed), Dirty Arm D made more errors than Clean Arm D on `beneficiary_not_allowed → failed_transfer` (`15.7` vs. `12.0`), `reverted_card_payment? → declined_card_payment` (`11.3` vs. `7.0`), `top_up_reverted → top_up_failed` (`12.3` vs. `10.0`), and `pending_transfer → transfer_timing` (`8.7` vs. `6.3`). Note that those four intents accounted for 20 of the 47 total swaps; the most-swapped intent overall (`declined_transfer`, 11 swaps across evolution + validation) showed no extra error on `declined_transfer → declined_card_payment` (`10.7` vs. `10.7`).
+- **Takeaway:** Cleaning the evolution labels did **not** hurt transfer to the untouched `test.csv`—it made reflection work in the first place. Clean reflection beat dirty reflection by **`+3.06 pp` (`[+1.32, +4.87]`) in EN** and **`+2.85 pp` (`[+1.46, +4.31]`) in PT-BR**.
 
 ---
 
 ## 5. Experiment 2.5: Production Abstention & Calibration (`test.csv`)
 
-Baseline A and the 3 Arm D prompts were evaluated with a calibrated structured schema (`intent`, `runner_up`, `confidence ∈ {high, medium, low}`, `should_escalate`). Operational routing cost sets `correct auto-route = 0`, `human escalation = 1`, and `wrong auto-route = c_err ∈ {3, 5}`.
+Baseline A and the 3 Arm D prompts were evaluated with a structured calibrated schema (`intent`, `runner_up`, `confidence ∈ {high, medium, low}`, `should_escalate`). Because the output format changed from a single forced label to structured JSON with runner-up and confidence, Baseline A's forced top-1 accuracy shifted slightly (`75.57%` EN / `75.16%` PT-BR vs. `74.95%` / `73.90%` in Phase 1). Operational routing cost sets `correct auto-route = 0`, `human escalation = 1`, and `wrong auto-route = c_err ∈ {3, 5}`.
 
 | Language / Prompt | Forced Top-1 | All Top-2 Recall | Forced Cost (`3×` / `5×`) | `high`-Conf Coverage | `high`-Conf Selective Acc | Escalated Top-2 Recall | `high`-Conf Cost (`3×` / `5×`) | `should_escalate` Cov / Sel Acc / Cost `3×` |
 |---|---:|---:|---|---:|---:|---:|---|---|
@@ -118,6 +119,14 @@ Baseline A and the 3 Arm D prompts were evaluated with a calibrated structured s
 | **PT-BR Baseline** | 75.16% | 86.22% | `0.745` / `1.242` | 77.87% | 80.43% | 73.58% | `0.679` / `0.983` | `84.97%` / `78.62%` / `0.695` |
 | **PT-BR Arm D (3-seed mean)** | **79.47%** | **90.12%** | **`0.616`** / **`1.027`** | **79.40%** | **85.03%** | **79.14%** | **`0.563`** / **`0.801`** | **`87.75%`** / **`82.48%`** / **`0.584`** |
 
-- **Confidence calibration works out of the box:** on Baseline A, accuracy drops sharply across confidence tiers (`high: 82.3%`, `medium: 61.6%`, `low: 29.4%` in EN; `high: 80.4%`, `medium: 61.5%`, `low: 26.7%` in PT-BR).
-- **No coverage/accuracy trade-off:** under the stricter `high`-confidence-only policy, Arm D improved **both** automation coverage (`+1.8 pp` EN, `+1.5 pp` PT-BR) **and** selective accuracy (`+3.66 pp` EN, `+4.60 pp` PT-BR), cutting expected `3×` routing cost by **13.9% in EN** (`0.658 → 0.566`) and **17.0% in PT-BR** (`0.679 → 0.563`) versus the calibrated baseline—and by **22.7% EN / 24.5% PT-BR** versus forced routing without abstention.
-- **Human handoff quality:** ~**79%–81%** of escalated tickets already contain the true intent within the top 2 candidates (`intent` + `runner_up`), enabling fast two-button triage for support agents.
+### Decomposition of Expected Routing Cost Reduction (vs. Forced Baseline)
+
+| Setting | Escalation Only (`high`-conf) | Reflection Only (forced Arm D) | Both Combined |
+|---|---:|---:|---:|
+| **EN, `3×` error cost** | `−10.3%` | `−14.0%` | **`−22.7%`** |
+| **PT-BR, `3×` error cost** | `−9.0%` | `−17.4%` | **`−24.5%`** |
+| **EN, `5×` error cost** | `−25.0%` | `−14.0%` | **`−36.4%`** |
+| **PT-BR, `5×` error cost** | `−20.8%` | `−17.4%` | **`−35.5%`** |
+
+- **Confidence separates easier from harder cases:** on Baseline A, accuracy drops sharply across confidence tiers (`high: 82.3%`, `medium: 61.6%`, `low: 29.4%` in EN; `high: 80.4%`, `medium: 61.5%`, `low: 26.7%` in PT-BR)—though `high`-confidence baseline predictions still miss ~18–20% of tickets.
+- **Reflection and escalation add up:** at `3×` error cost, reflection alone actually reduced cost *more* than escalation alone (`14%–17%` vs. `9%–10%`); at `5×` error cost, escalation weighed more (`21%–25%` vs. `14%–17%`). Combining both improved coverage and selective accuracy simultaneously, cutting expected cost by `23%–24%` (`3×`) and `36%` (`5×`), with **~79%–81%** top-2 recall on escalated tickets.

@@ -4,7 +4,7 @@
 
 Todas as métricas, prompts e predições exemplo a exemplo da Fase 2 estão arquivadas em formato público e sanitizado em [results/](../results/README.md) (`summary_v2.json` e `test_predictions_v2.json`), permitindo verificar cada tabela, p-valor exato de McNemar, IC de bootstrap pareado e custo operacional sem refazer chamadas na nuvem.
 
-- **Protocolo pré-registrado:** [docs/experiments-v2.pt-BR.md](experiments-v2.pt-BR.md) (travado em `N = 10` por fator no Experimento 2.1 antes de rodar `test.csv`).
+- **Nota de protocolo e uso do conjunto de teste:** [docs/experiments-v2.pt-BR.md](experiments-v2.pt-BR.md) foi escrito antes de rodar os testes da Fase 2 (travado em `N = 10` por fator no Experimento 2.1). No executor automatizado (`scripts/run_v2.py`), cada prompt foi avaliado em `test.csv` logo após ser gerado para permitir retomada em caso de queda; **nenhum resultado do teste foi usado para criar ou escolher prompts**. Vale notar também que estas 479 mensagens são o mesmo `test.csv` da Fase 1, e que o protocolo e os resultados entraram no GitHub no mesmo commit.
 - **Modelos:** classificador padrão `gemini-3.8-flash` (`temperature=0.0`, `thinking_level=LOW`); otimizador padrão `gemini-helium`; otimizador de autorreflexão `gemini-3.8-flash` (Exp 2.2); classificador alternativo `gemini-helium` (`thinking_level=MINIMAL`, Exp 2.3), via SDK `google-genai` no Vertex AI com ADC (sem API keys).
 - **Referências da Fase 1 em `test.csv` (479 exemplos):** Baseline A = **74,95%** EN / **73,90%** PT-BR; Braço D limpo (otimizador `gemini-helium`) = **77,87%** EN (`77,66% / 80,38% / 75,57%`) / **78,85%** PT-BR (`79,96% / 78,50% / 78,08%`).
 - **Custo:** a Fase 2 consumiu **US$ 40,30** (total acumulado do projeto: **US$ 99,78 / US$ 100,00** somando Fase 1 + Fase 2, em taxas conservadoras padrão).
@@ -22,7 +22,7 @@ O Baseline A cometeu `16` erros nos 120 exemplos de `evolution.csv` (EN). Separa
 | **Fator A** (8 erros fixos, `temp=0.5`) | **79,96%** | **0,93 pp** | `78,50%–81,63%` | 1.687c |
 | **Fator B** (8 erros sorteados, `temp=0.0`) | **78,89%** | **1,46 pp** | `76,62%–80,79%` | 1.598c |
 
-- **Origem da variância:** *quais 8 erros você escolhe mostrar ao modelo* gerou uma variância **2,49× maior** (`1,46² / 0,93²`) do que a estocasticidade da reescrita em `temperature=0.5`.
+- **Origem da variância:** *quais 8 erros você escolhe mostrar ao modelo* pareceu variar mais (`1,46² / 0,93² = 2,49×` na variância amostral), mas com apenas `N = 10` execuções por fator essa diferença **não é estatisticamente significativa** (`p ≈ 0,19`, teste F bilateral).
 
 ### Simulação offline de Melhor-de-K em `validation.csv` (2.000 reamostragens)
 
@@ -33,7 +33,7 @@ O Baseline A cometeu `16` erros nos 120 exemplos de `evolution.csv` (EN). Separa
 | **Combinado** (todos os 20 candidatos) | `90,11%` → **79,43%** (`±1,24`) | `91,45%` → **79,89%** (`±1,44`) | `92,11%` → **80,15%** (`±1,33`) |
 
 - Escolher o melhor de `K = 3–5` reescritas sobre uma amostra **fixa** de erros trouxe ganho modesto no teste (`+0,78 pp`) e reduziu o desvio padrão (`0,90 → 0,63 pp`).
-- Entre amostras **diferentes** de erros (Fator B), selecionar na validação de 120 exemplos **piorou** a acurácia no teste (`78,89% → 78,20%`), porque um candidato (`resamp8_t0_r5`) obteve a maior nota na validação (`90,83%`) e a pior no teste (`76,62%`). Uma validação de 120 exemplos tem ruído demais para ranquear prompts gerados de recortes de erro diferentes.
+- Entre amostras **diferentes** de erros (Fator B), selecionar na validação de 120 exemplos reduziu a acurácia esperada no teste (`78,89% → 78,20%`) — porém essa queda dependeu de um único prompt fora da curva (`resamp8_t0_r5`: `90,83%` na validação e `76,62%` no teste). Sem ele, o Melhor-de-5 melhorou levemente o Fator B (`79,13% → 79,61%`). O resultado vale como exemplo concreto de risco ao selecionar candidatos numa validação pequena de 120 linhas.
 
 ---
 
@@ -57,13 +57,13 @@ O Braço D foi reexecutado nos mesmos subconjuntos de erros do fold 0 (`seeds 42
 | `s44` | 91,67% | 76,83% | `[72,8%, 80,4%]` | 0,7687 | 1.970c | `+2,92 pp` (`0,0288`) | `−1,25 pp` (`0,3616`) |
 | **Média (3 seeds)** | **91,39%** | **78,57%** | — | **0,7856** | **1.807c** | **+4,66 pp** `[+2,23, +7,10]` | **−0,28 pp** `[−1,60, +1,04]` |
 
-- **Conclusão:** **não é preciso um modelo otimizador mais forte separado.** O próprio `gemini-3.8-flash` refletindo sobre seus erros **superou** o `gemini-helium` em inglês (`+2,23 pp`, IC 95% `[+0,97, +3,55]`, atingindo `82,88%` na `s43` — a maior nota de todo o projeto) e **empatou** em português (`−0,28 pp`, IC 95% `[−1,60, +1,04]`).
+- **Conclusão:** **não é preciso um modelo otimizador mais forte separado** — o próprio `gemini-3.8-flash` refletindo sobre seus erros **funcionou tão bem quanto** o `gemini-helium`. Ressalva importante sobre a aparente vantagem em inglês (`+2,23 pp`, IC agrupado para prompts fixos `[+0,97, +3,55]`): na `s42`, o Flash fez `79,96%` contra `77,66%` do Helium original, mas quando o Helium gerou 10 novas reescritas sobre esses mesmos 8 erros no Exp 2.1 (Fator A), a média dele também foi **`79,96%`**. Como o IC agrupado no conjunto de teste não inclui a variação entre reescritas, a diferença na `s42` parece refletir azar da reescrita original do Helium.
 
 ---
 
 ## 3. Experimento 2.3: Portabilidade entre Modelos (Troca para `gemini-helium`)
 
-O Baseline A e os prompts do Braço D da Fase 1 (refletidos para o `gemini-3.8-flash`) foram avaliados **sem nenhuma alteração** no `gemini-helium` (`temperature=0.0`, `thinking_level=MINIMAL`) sobre `test.csv`.
+O Baseline A e os prompts do Braço D da Fase 1 (refletidos originalmente para o `gemini-3.8-flash`) foram avaliados **sem nenhuma alteração** no `gemini-helium` (`temperature=0.0`, `thinking_level=MINIMAL`) sobre `test.csv`.
 
 | Idioma | Prompt | Acurácia (`gemini-helium`) | IC 95% (Wilson) | Macro F1 | Delta vs. Base Helium (`p`) | Ganho original no Flash |
 |---|---|---:|---|---:|---:|---:|
@@ -78,38 +78,39 @@ O Baseline A e os prompts do Braço D da Fase 1 (refletidos para o `gemini-3.8-f
 | PT-BR | Braço D (`s44`) | 79,75% | `[75,9%, 83,1%]` | 0,7939 | `+4,18 pp` (`0,0017`) | `+4,18 pp` |
 | **PT-BR** | **Média Braço D** | **80,24%** | — | **0,8006** | **+4,66 pp** `[+2,64, +6,82]` | **+4,94 pp** |
 
-- **Conclusão:** praticamente **100% do ganho da reflexão em 1 passo se manteve intacto** ao trocar de classificador (`+2,85 pp` vs. `+2,92 pp` em EN; `+4,66 pp` vs. `+4,94 pp` em PT-BR). As regras aprendidas capturam fronteiras da tarefa, não manias do Flash.
+- **Conclusão e ressalva:** praticamente todo o ganho da reflexão em 1 passo se manteve no `gemini-helium` (`+2,85 pp` vs. `+2,92 pp` em EN; `+4,66 pp` vs. `+4,94 pp` em PT-BR). **Ressalva importante:** o `gemini-helium` foi o modelo que **escreveu** esses prompts do Braço D na Fase 1, então o ganho se manteve no modelo autor, mas ainda não foi testado em um terceiro modelo alheio ao processo de otimização.
 
 ---
 
 ## 4. Experimento 2.4: Rótulos Limpos vs. Rótulos Sem Revisão (`data/draft/evolution.csv`)
 
-O Braço D foi reexecutado usando erros medidos no conjunto **não revisado** `data/draft/evolution.csv` (antes das 47 substituições registradas em `data/decisions.csv`) e avaliado no `test.csv` oficial intacto.
+O Braço D foi reexecutado usando erros medidos no conjunto **não revisado** `data/draft/evolution.csv` (antes da troca de **21** linhas questionáveis de evolução — as outras **26** das 47 trocas em `data/decisions.csv` estavam em `validation.csv`) e avaliado no `test.csv` oficial intacto.
 
 #### Inglês (EN)
-| Seed | Erros no Fold-0 (draft) | Validação (limpa) | Acurácia (`test.csv`) | IC 95% (Wilson) | Macro F1 | Sujo vs. Base (`p`) | Limpo − Sujo (`p`) |
+| Seed | Erros no Fold-0 (Trocados nos 8) | Validação (limpa) | Acurácia (`test.csv`) | IC 95% (Wilson) | Macro F1 | Sujo vs. Base (`p`) | Limpo − Sujo (`p`) |
 |---|---:|---:|---:|---|---:|---:|---:|
-| `s42` | 16 | 86,67% | 75,16% | `[71,1%, 78,8%]` | 0,7493 | `+0,21 pp` (`1,0000`) | `+2,51 pp` (`0,1189`) |
-| `s43` | 14 | 83,33% | 73,70% | `[69,6%, 77,4%]` | 0,7369 | `−1,25 pp` (`0,4709`) | `+6,68 pp` (`0,0001`) |
-| `s44` | 13 | 85,83% | 75,57% | `[71,5%, 79,2%]` | 0,7534 | `+0,63 pp` (`0,7111`) | `0,00 pp` (`1,0000`) |
+| `s42` | 16 (`2/8`) | 86,67% | 75,16% | `[71,1%, 78,8%]` | 0,7493 | `+0,21 pp` (`1,0000`) | `+2,51 pp` (`0,1189`) |
+| `s43` | 14 (`3/8`) | 83,33% | 73,70% | `[69,6%, 77,4%]` | 0,7369 | `−1,25 pp` (`0,4709`) | `+6,68 pp` (`0,0001`) |
+| `s44` | 13 (`2/8`) | 85,83% | 75,57% | `[71,5%, 79,2%]` | 0,7534 | `+0,63 pp` (`0,7111`) | `0,00 pp` (`1,0000`) |
 | **Média** | — | **85,28%** | **74,81%** | — | **0,7465** | **−0,14 pp** `[−2,23, +1,95]` | **+3,06 pp** `[+1,32, +4,87]` |
 
 #### Português do Brasil (PT-BR)
-| Seed | Erros no Fold-0 (draft) | Validação (limpa) | Acurácia (`test.csv`) | IC 95% (Wilson) | Macro F1 | Sujo vs. Base (`p`) | Limpo − Sujo (`p`) |
+| Seed | Erros no Fold-0 (Trocados nos 8) | Validação (limpa) | Acurácia (`test.csv`) | IC 95% (Wilson) | Macro F1 | Sujo vs. Base (`p`) | Limpo − Sujo (`p`) |
 |---|---:|---:|---:|---|---:|---:|---:|
-| `s42` | 16 | 90,00% | 78,08% | `[74,2%, 81,6%]` | 0,7784 | `+4,18 pp` (`0,0008`) | `+1,88 pp` (`0,1078`) |
-| `s43` | 15 | 85,83% | 73,49% | `[69,4%, 77,2%]` | 0,7377 | `−0,42 pp` (`0,8974`) | `+5,01 pp` (`0,0015`) |
-| `s44` | 17 | 85,00% | 76,41% | `[72,4%, 80,0%]` | 0,7623 | `+2,51 pp` (`0,0730`) | `+1,67 pp` (`0,2430`) |
+| `s42` | 16 (`2/8`) | 90,00% | 78,08% | `[74,2%, 81,6%]` | 0,7784 | `+4,18 pp` (`0,0008`) | `+1,88 pp` (`0,1078`) |
+| `s43` | 15 (`4/8`) | 85,83% | 73,49% | `[69,4%, 77,2%]` | 0,7377 | `−0,42 pp` (`0,8974`) | `+5,01 pp` (`0,0015`) |
+| `s44` | 17 (`3/8`) | 85,00% | 76,41% | `[72,4%, 80,0%]` | 0,7623 | `+2,51 pp` (`0,0730`) | `+1,67 pp` (`0,2430`) |
 | **Média** | — | **86,94%** | **75,99%** | — | **0,7595** | **+2,09 pp** `[−0,07, +4,24]` | **+2,85 pp** `[+1,46, +4,31]` |
 
-- **Onde os erros se concentraram:** das 47 trocas em `data/decisions.csv`, as intenções originais mais afetadas foram `declined_transfer` (11), `transfer_not_received_by_recipient` (7), `pending_transfer` (6), `top_up_reverted` (5), `reverted_card_payment?` (5) e `beneficiary_not_allowed` (4). Em `test.csv` (EN, média de erros por seed), o Braço D sujo errou sistematicamente mais que o Braço D limpo exatamente nesses pares de fronteira: `beneficiary_not_allowed → failed_transfer` (`15,7` vs. `12,0`), `reverted_card_payment? → declined_card_payment` (`11,3` vs. `7,0`), `top_up_reverted → top_up_failed` (`12,3` vs. `10,0`) e `pending_transfer → transfer_timing` (`8,7` vs. `6,3`).
-- **Conclusão:** limpar 47 rótulos de treino **não** prejudicou a transferência para o `test.csv` oficial intacto — pelo contrário, foi o que fez a reflexão funcionar. Refletir sobre rótulos sujos **zerou completamente o ganho em inglês** (`−0,14 pp` vs. Baseline) e **cortou o ganho em português pela metade** (`+2,09 pp`, IC cruzando zero). O Braço D limpo venceu o sujo por **`+3,06 pp` (`[+1,32, +4,87]`) em EN** e **`+2,85 pp` (`[+1,46, +4,31]`) em PT-BR**.
+- **Bastaram poucos exemplos ruins:** apenas **21** das 47 trocas estavam em `evolution.csv`, e só **2 a 4 dos 8 erros** mostrados ao otimizador em cada execução eram mensagens trocadas — mesmo assim, as 3 execuções sujas em inglês (`73,70%–75,57%`) ficaram abaixo de **todas as 20** novas reflexões limpas do Exp 2.1 (`76,62%–81,63%`).
+- **Pares de confusão:** em `test.csv` (EN, média de erros por seed), o Braço D sujo errou mais que o limpo em `beneficiary_not_allowed → failed_transfer` (`15,7` vs. `12,0`), `reverted_card_payment? → declined_card_payment` (`11,3` vs. `7,0`), `top_up_reverted → top_up_failed` (`12,3` vs. `10,0`) e `pending_transfer → transfer_timing` (`8,7` vs. `6,3`). Essas quatro intenções somam 20 das 47 trocas totais; a intenção mais trocada no geral (`declined_transfer`, 11 trocas entre evolução e validação) não apresentou erro extra no par `declined_transfer → declined_card_payment` (`10,7` vs. `10,7`).
+- **Conclusão:** limpar os rótulos de evolução **não** prejudicou a transferência para o `test.csv` oficial intacto — foi o que fez a reflexão funcionar. O Braço D limpo venceu o sujo por **`+3,06 pp` (`[+1,32, +4,87]`) em EN** e **`+2,85 pp` (`[+1,46, +4,31]`) em PT-BR**.
 
 ---
 
 ## 5. Experimento 2.5: Abstenção e Calibração para Produção (`test.csv`)
 
-O Baseline A e as 3 seeds do Braço D foram avaliados com saída estruturada calibrada (`intent`, `runner_up`, `confidence ∈ {high, medium, low}`, `should_escalate`). O custo operacional por ticket atribui `roteamento automático correto = 0`, `escalonamento humano = 1` e `roteamento automático errado = c_err ∈ {3, 5}`.
+O Baseline A e as 3 seeds do Braço D foram avaliados com saída estruturada calibrada (`intent`, `runner_up`, `confidence ∈ {high, medium, low}`, `should_escalate`). Como o formato de saída mudou de um único rótulo forçado para JSON estruturado com segunda opção e confiança, a acurácia forçada do Baseline A variou ligeiramente (`75,57%` EN / `75,16%` PT-BR vs. `74,95%` / `73,90%` na Fase 1). O custo operacional por ticket atribui `roteamento automático correto = 0`, `escalonamento humano = 1` e `roteamento automático errado = c_err ∈ {3, 5}`.
 
 | Idioma / Prompt | Top-1 Forçado | Top-2 Recall (todos) | Custo Forçado (`3×` / `5×`) | Cobertura (`high`) | Acurácia Seletiva (`high`) | Top-2 nos Escalados | Custo `high` (`3×` / `5×`) | `should_escalate` Cob / Ac. Sel / Custo `3×` |
 |---|---:|---:|---|---:|---:|---:|---|---|
@@ -118,6 +119,14 @@ O Baseline A e as 3 seeds do Braço D foram avaliados com saída estruturada cal
 | **PT-BR Baseline** | 75,16% | 86,22% | `0,745` / `1,242` | 77,87% | 80,43% | 73,58% | `0,679` / `0,983` | `84,97%` / `78,62%` / `0,695` |
 | **PT-BR Braço D (média 3 seeds)** | **79,47%** | **90,12%** | **`0,616`** / **`1,027`** | **79,40%** | **85,03%** | **79,14%** | **`0,563`** / **`0,801`** | **`87,75%`** / **`82,48%`** / **`0,584`** |
 
-- **A calibração funciona de saída:** no Baseline A, a acurácia cai nitidamente por faixa de confiança (`high: 82,3%`, `medium: 61,6%`, `low: 29,4%` em EN; `high: 80,4%`, `medium: 61,5%`, `low: 26,7%` em PT-BR).
-- **Sem trade-off entre cobertura e acurácia:** sob a política mais conservadora (`high` apenas), o Braço D melhorou **ao mesmo tempo** a cobertura automática (`+1,8 pp` EN, `+1,5 pp` PT-BR) **e** a acurácia seletiva (`+3,66 pp` EN, `+4,60 pp` PT-BR), cortando o custo esperado (`3×`) em **13,9% em EN** (`0,658 → 0,566`) e **17,0% em PT-BR** (`0,679 → 0,563`) frente ao baseline calibrado — e em **22,7% EN / 24,5% PT-BR** frente ao roteamento forçado sem abstenção.
-- **Qualidade do encaminhamento humano:** cerca de **79% a 81%** dos tickets escalados já chegam ao atendente com a intenção correta entre as duas candidatas (`intent` + `runner_up`), permitindo triagem rápida em dois cliques.
+### Decomposição da redução de custo esperado (vs. Baseline forçado)
+
+| Cenário | Só encaminhar (`high`) | Só o prompt refletido (forçado) | Os dois juntos |
+|---|---:|---:|---:|
+| **EN, erro `3×`** | `−10,3%` | `−14,0%` | **`−22,7%`** |
+| **PT-BR, erro `3×`** | `−9,0%` | `−17,4%` | **`−24,5%`** |
+| **EN, erro `5×`** | `−25,0%` | `−14,0%` | **`−36,4%`** |
+| **PT-BR, erro `5×`** | `−20,8%` | `−17,4%` | **`−35,5%`** |
+
+- **A confiança separa bem os casos fáceis dos difíceis:** no Baseline A, a acurácia cai nitidamente por faixa (`high: 82,3%`, `medium: 61,6%`, `low: 29,4%` em EN; `high: 80,4%`, `medium: 61,5%`, `low: 26,7%` em PT-BR) — embora mesmo em `high` o baseline ainda erre ~18–20%.
+- **Reflexão e encaminhamento se somam:** com erro a `3×`, o prompt refletido sozinho reduziu o custo *mais* do que só encaminhar (`14%–17%` vs. `9%–10%`); já com erro a `5×`, encaminhar pesou mais (`21%–25%` vs. `14%–17%`). Combinados, melhoraram cobertura e acurácia seletiva ao mesmo tempo, cortando o custo esperado em `23%–24%` (`3×`) e `36%` (`5×`), com **~79%–81%** de recall Top-2 nos chamados escalados.

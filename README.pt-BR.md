@@ -37,7 +37,7 @@ Resumo dos resultados em `test.csv` (479 exemplos):
 
 - [docs/results.pt-BR.md](docs/results.pt-BR.md) e [docs/results-v2.pt-BR.md](docs/results-v2.pt-BR.md): resultados completos da Fase 1 (Braços A–D, escala 5×) e da Fase 2 (variância, autorreflexão, portabilidade, rótulos sujos vs. limpos e abstenção em produção).
 - [results/](results/README.md): arquivo público sanitizado (`summary*.json` e `test_predictions*.json`) para recalcular métricas e gráficos sem chamadas à nuvem.
-- [docs/experiments.pt-BR.md](docs/experiments.pt-BR.md) e [docs/experiments-v2.pt-BR.md](docs/experiments-v2.pt-BR.md): protocolos pré-registrados e desenho dos experimentos.
+- [docs/experiments.pt-BR.md](docs/experiments.pt-BR.md) e [docs/experiments-v2.pt-BR.md](docs/experiments-v2.pt-BR.md): desenho dos experimentos e protocolos escritos antes dos testes.
 - [data/README.pt-BR.md](data/README.pt-BR.md): os datasets, como foram montados e os problemas conhecidos.
 - `data/`: os conjuntos finais, os arquivos originais e o registro da revisão.
 - `src/prompt_evolution/`: código-fonte do cliente Vertex AI, controle de orçamento, operadores genéticos, motor de evolução e métricas.

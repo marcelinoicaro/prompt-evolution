@@ -33,7 +33,7 @@ Baseline A made `16` errors across the 120 rows of `evolution.csv` (EN). We sepa
 | **Combined** (all 20 candidates) | `90.11%` → **79.43%** (`±1.24`) | `91.45%` → **79.89%** (`±1.44`) | `92.11%` → **80.15%** (`±1.33`) |
 
 - Picking the best of `K = 3–5` rewrites on a **fixed** error sample modestly improved test accuracy (`+0.78 pp`) and narrowed SD (`0.90 → 0.63 pp`).
-- Across **different** error samples (Factor B), selecting on 120 validation rows dropped expected test accuracy (`78.89% → 78.20%`)—though that drop depended on a single outlier (`resamp8_t0_r5`: `90.83%` val, `76.62%` test). Excluding that one prompt, Best-of-5 modestly improved Factor B (`79.13% → 79.61%`). This illustrates a concrete risk when ranking candidates on a small 120-row validation set.
+- Across **different** error samples (Factor B), selecting on 120 validation rows dropped expected test accuracy (`78.89% → 78.20%`)—though that drop depended on a single outlier (`resamp8_t0_r5`: `90.83%` val, `76.62%` test). Excluding that one prompt and averaging across all 126 exact combinations (using the `(val_acc, -prompt_chars)` tie-breaker), Best-of-5 modestly improved Factor B (`79.15% → 79.71%`). This illustrates a concrete risk when ranking candidates on a small 120-row validation set.
 
 ---
 
@@ -102,7 +102,7 @@ Arm D was rerun using errors against the **unreviewed** `data/draft/evolution.cs
 | `s44` | 17 (`3/8`) | 85.00% | 76.41% | `[72.4%, 80.0%]` | 0.7623 | `+2.51 pp` (`0.0730`) | `+1.67 pp` (`0.2430`) |
 | **Mean** | — | **86.94%** | **75.99%** | — | **0.7595** | **+2.09 pp** `[−0.07, +4.24]` | **+2.85 pp** `[+1.46, +4.31]` |
 
-- **How few bad labels it took:** Only **21** of the 47 swaps were in `evolution.csv`, and only **2 to 4 of the 8 errors** shown to the optimizer per run were swapped rows—yet all 3 dirty English runs (`73.70%–75.57%`) scored below **all 20** new clean English reflections from Exp 2.1 (`76.62%–81.63%`).
+- **Few swapped rows in the sample & comparison to clean runs:** Only **21** of the 47 swaps were in `evolution.csv`, and only **2 to 4 of the 8 errors** shown to the optimizer per run were swapped rows (though the remaining errors in each 8-error sample also differed between the draft and clean sets). All 3 dirty English runs (`73.70%–75.57%`) scored below **all 20** new clean English reflections from Exp 2.1 (`76.62%–81.63%`); among the 3 original clean runs, `s44` tied its dirty counterpart at `75.57%`.
 - **Confusion-pair pattern:** On EN `test.csv` (mean errors per seed), Dirty Arm D made more errors than Clean Arm D on `beneficiary_not_allowed → failed_transfer` (`15.7` vs. `12.0`), `reverted_card_payment? → declined_card_payment` (`11.3` vs. `7.0`), `top_up_reverted → top_up_failed` (`12.3` vs. `10.0`), and `pending_transfer → transfer_timing` (`8.7` vs. `6.3`). Note that those four intents accounted for 20 of the 47 total swaps; the most-swapped intent overall (`declined_transfer`, 11 swaps across evolution + validation) showed no extra error on `declined_transfer → declined_card_payment` (`10.7` vs. `10.7`).
 - **Takeaway:** Cleaning the evolution labels did **not** hurt transfer to the untouched `test.csv`—it made reflection work in the first place. Clean reflection beat dirty reflection by **`+3.06 pp` (`[+1.32, +4.87]`) in EN** and **`+2.85 pp` (`[+1.46, +4.31]`) in PT-BR**.
 

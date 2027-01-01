@@ -249,9 +249,9 @@ def make_fig5_variance_best_of_k(v1: dict, v2: dict, lang: str = "en") -> None:
         ax2.text(k, yb - 0.35, f"{_fmt(yb, lang)}%", ha="center", va="top", fontsize=8.3, fontweight="bold", color="#92400E")
 
     outlier_note = (
-        "1 prompt fora da curva puxou K=5\n(90,8% val → 76,6% teste);\nsem ele: 79,1% → 79,6%"
+        "1 prompt fora da curva puxou K=5\n(90,8% val → 76,6% teste);\nsem ele: 79,2% → 79,7%"
         if pt
-        else "1 outlier pulled K=5 down\n(90.8% val → 76.6% test);\nwithout it: 79.1% → 79.6%"
+        else "1 outlier pulled K=5 down\n(90.8% val → 76.6% test);\nwithout it: 79.2% → 79.7%"
     )
     ax2.annotate(
         outlier_note,
@@ -854,7 +854,7 @@ def _draw_box(
         title,
         ha="center",
         va="center",
-        fontsize=10.0,
+        fontsize=10.6,
         fontweight="bold",
         color=title_color,
         zorder=3,
@@ -865,9 +865,9 @@ def _draw_box(
         body,
         ha="center",
         va="center",
-        fontsize=8.3,
+        fontsize=8.9,
         color=MUTED,
-        linespacing=1.35,
+        linespacing=1.38,
         zorder=3,
         parse_math=False,
     )
@@ -916,20 +916,20 @@ def _arrow(
 
 
 def make_fig_v2_architecture(lang: str = "en") -> None:
-    """Phase 2 Architecture diagram on Google Cloud Vertex AI (EN and PT-BR)."""
+    """Phase 2 Architecture diagram on Google Cloud Vertex AI (EN and PT-BR, mobile-friendly)."""
     pt = lang == "pt"
-    fig, ax = plt.subplots(figsize=(11.6, 6.1))
+    fig, ax = plt.subplots(figsize=(11.4, 5.7))
     ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    ax.set_ylim(0.05, 1.0)
     ax.axis("off")
 
     ax.text(
         0.02,
-        0.965,
+        0.97,
         "Arquitetura da Fase 2 no Google Cloud Vertex AI"
         if pt
         else "Phase 2 Architecture on Google Cloud Vertex AI",
-        fontsize=14.2,
+        fontsize=14.6,
         fontweight="bold",
         color=DARK,
         ha="left",
@@ -937,11 +937,11 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
     )
     ax.text(
         0.02,
-        0.918,
-        "Autenticação sem chaves via ADC, retomada por prompt, cache local e proteção de orçamento em duas camadas (Terraform mínimo)"
+        0.92,
+        "Autenticação sem chaves via ADC, retomada por prompt e proteção de orçamento em duas camadas"
         if pt
-        else "Keyless ADC authentication, resumable per-prompt checkpoints, local cache, and two-layer budget protection (minimal Terraform)",
-        fontsize=9.2,
+        else "Keyless ADC auth, resumable per-prompt checkpoints, and two-layer budget protection",
+        fontsize=9.6,
         color=MUTED,
         ha="left",
         va="top",
@@ -962,8 +962,8 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
     ax.text(
         0.04,
         0.845,
-        "Executor Python local (scripts/run_v2.py)" if pt else "Local Python Runner (scripts/run_v2.py)",
-        fontsize=9.5,
+        "Executor Python local" if pt else "Local Python Runner",
+        fontsize=10.0,
         fontweight="bold",
         color="#334155",
     )
@@ -983,8 +983,8 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
     ax.text(
         0.63,
         0.845,
-        "Projeto Google Cloud (Terraform)" if pt else "Google Cloud Project (Terraform Managed)",
-        fontsize=9.5,
+        "Projeto Google Cloud (Terraform)" if pt else "Google Cloud Project (Terraform)",
+        fontsize=10.0,
         fontweight="bold",
         color=BLUE,
     )
@@ -996,9 +996,9 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
         0.23,
         0.19,
         "1. Conjuntos de dados" if pt else "1. Dataset Splits",
-        "evolution.csv e draft/ (120)\nvalidation.csv (120, Melhor-de-K)\ntest.csv (479, só avaliação)"
+        "Evolução: limpo e bruto (120)\nValidação: Melhor-de-K (120)\nTeste oficial: só avaliação (479)"
         if pt
-        else "evolution.csv & draft/ (120)\nvalidation.csv (120, Best-of-K)\ntest.csv (479, eval only)",
+        else "Evolution: clean & draft (120)\nValidation: Best-of-K (120)\nOfficial test: eval only (479)",
         facecolor="#FFFFFF",
         edgecolor="#64748B",
     )
@@ -1008,10 +1008,10 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
         0.61,
         0.23,
         0.19,
-        "2. Cinco testes de estresse" if pt else "2. Five Stress Tests",
-        "2.1 Variância  |  2.2 Autorreflexão\n2.3 Troca de modelo  |  2.4 Rótulos\n2.5 Encaminhamento e confiança"
+        "2. Cinco testes" if pt else "2. Five Stress Tests",
+        "Variância  |  Autorreflexão\nTroca de modelo  |  Rótulos\nEncaminhamento e confiança"
         if pt
-        else "2.1 Variance  |  2.2 Self-Reflect\n2.3 Model Swap  |  2.4 Dirty Labels\n2.5 Calibrated Abstention",
+        else "Variance  |  Self-Reflection\nModel Swap  |  Dirty Labels\nCalibrated Abstention",
         facecolor=AMBER_LIGHT,
         edgecolor=AMBER,
         title_color="#92400E",
@@ -1023,9 +1023,9 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
         0.23,
         0.19,
         "Cache e retomada" if pt else "Cache & Checkpoints",
-        "eval_cache*.jsonl (0 custo dup.)\nv2_state.json (salvo por prompt)\nNenhum dado de teste realimenta"
+        "Cache local (sem gasto dup.)\nEstado salvo a cada prompt\nTeste nunca realimenta"
         if pt
-        else "eval_cache*.jsonl (0 dup spend)\nv2_state.json (saved per prompt)\nNo test result feeds back",
+        else "Local cache (no dup spend)\nState saved per prompt\nTest never feeds back",
         facecolor=TEAL_LIGHT,
         edgecolor=TEAL,
         title_color=TEAL,
@@ -1037,9 +1037,9 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
         0.23,
         0.19,
         "Teto rígido local" if pt else "Local Hard Spend Cap",
-        "spend_ledger.jsonl (corte rígido)\nF1: US$ 59,48 | F2: US$ 40,30\nAcumulado: US$ 99,78 / US$ 100"
+        "Corte automático antes do limite\nF1: US$ 59,48 | F2: US$ 40,30\nTotal: US$ 99,78 / US$ 100"
         if pt
-        else "spend_ledger.jsonl (hard stop)\nPhase 1: $59.48 | Phase 2: $40.30\nCumulative: $99.78 / $100",
+        else "Hard stop before budget cap\nP1: $59.48 | P2: $40.30\nTotal: $99.78 / $100",
         facecolor=CORAL_LIGHT,
         edgecolor=CORAL,
         title_color="#991B1B",
@@ -1047,15 +1047,15 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
     _draw_box(
         ax,
         0.045,
-        0.12,
+        0.11,
         0.49,
-        0.15,
-        "Arquivo público sanitizado e estatísticas (results/)"
+        0.16,
+        "Resultados públicos e estatísticas pareadas"
         if pt
-        else "Sanitized Public Archive & Paired Statistics (results/)",
-        "summary_v2.json e test_predictions_v2.json (reprodutível offline, US$ 0)\nIC Wilson 95%, McNemar exato, bootstrap pareado e custos 3x / 5x"
+        else "Sanitized Public Results & Paired Statistics",
+        "Predições e métricas reproduzíveis offline a custo zero\nIC Wilson 95%, McNemar exato, bootstrap e custos 3x / 5x"
         if pt
-        else "summary_v2.json & test_predictions_v2.json (offline reproducible at $0)\nWilson 95% CI, exact McNemar p-value, paired bootstrap & 3x / 5x costs",
+        else "Predictions and metrics reproducible offline at $0\nWilson 95% CI, exact McNemar, bootstrap & 3x / 5x costs",
         facecolor="#FFFFFF",
         edgecolor="#94A3B8",
     )
@@ -1067,9 +1067,9 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
         0.31,
         0.21,
         "Vertex AI (location=global)",
-        "gemini-3.8-flash: classificador (LOW),\nautorreflexão e JSON calibrado\ngemini-helium: otimizador e troca (MINIMAL)"
+        "gemini-3.8-flash: classificador,\nautorreflexão e JSON calibrado\ngemini-helium: otimizador e troca"
         if pt
-        else "gemini-3.8-flash: classifier (LOW),\nself-reflection & calibrated JSON\ngemini-helium: optimizer & swap (MINIMAL)",
+        else "gemini-3.8-flash: classifier,\nself-reflection & calibrated JSON\ngemini-helium: optimizer & swap",
         facecolor=BLUE_LIGHT,
         edgecolor=BLUE,
         title_color=BLUE,
@@ -1081,9 +1081,9 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
         0.31,
         0.18,
         "IAM sem chaves e ADC" if pt else "Keyless IAM & ADC Auth",
-        "SDK google-genai (vertexai=True)\nSA mínimo privilégio: roles/aiplatform.user\nZero API keys • Zero arquivos JSON de SA"
+        "SDK oficial google-genai\nSA mínimo privilégio (Vertex AI)\nZero API keys • Zero chaves JSON"
         if pt
-        else "google-genai SDK (vertexai=True)\nLeast-privilege SA: roles/aiplatform.user\nZero API keys • Zero SA JSON keys",
+        else "Official google-genai SDK\nLeast-privilege SA (Vertex AI)\nZero API keys • Zero JSON keys",
         facecolor="#ECFDF5",
         edgecolor="#059669",
         title_color="#065F46",
@@ -1091,13 +1091,13 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
     _draw_box(
         ax,
         0.64,
-        0.12,
+        0.11,
         0.31,
         0.16,
-        "Alerta de orçamento (Cloud Billing)" if pt else "Cloud Billing Budget Alert",
-        "Restrito à API do Vertex AI\nAlertas em 50% / 80% / 100% + previsão\n(Segunda camada atrás do corte local)"
+        "Alerta no Cloud Billing" if pt else "Cloud Billing Budget Alert",
+        "Restrito à API do Vertex AI\nAlertas em 50% / 80% / 100%\nSegunda camada atrás do corte local"
         if pt
-        else "Scoped to Vertex AI API only\nAlerts at 50% / 80% / 100% + forecast\n(Second layer behind local hard cap)",
+        else "Scoped to Vertex AI API only\nAlerts at 50% / 80% / 100%\nSecond layer behind local hard cap",
         facecolor=INDIGO_LIGHT,
         edgecolor=INDIGO,
         title_color="#3730A3",
@@ -1121,17 +1121,6 @@ def make_fig_v2_architecture(lang: str = "en") -> None:
     )
     _arrow(ax, 0.795, 0.53, 0.795, 0.59, color="#059669")
     _arrow(ax, 0.29, 0.35, 0.29, 0.27, color="#475569")
-
-    ax.text(
-        0.02,
-        0.03,
-        "Segurança: .env, terraform.tfvars, *.tfstate*, .cache/ e runs/ ficam no .gitignore; zero IDs pessoais ou segredos nos arquivos versionados."
-        if pt
-        else "Security posture: .env, terraform.tfvars, *.tfstate*, .cache/, and runs/ are gitignored; zero personal project IDs or secrets in committed files.",
-        fontsize=8.1,
-        color=MUTED,
-        style="italic",
-    )
 
     save_both(fig, "fig_v2_architecture", lang)
 

@@ -11,6 +11,8 @@ Este documento pré-registra os cinco sub-experimentos desenhados para testar os
 3. `test.csv` (479 linhas) é avaliado **uma única vez** por bateria, com todos os prompts congelados.
 4. Toda execução registra tokens, custo estimado em USD, tamanho do prompt, F1 por classe e predições exemplo a exemplo para testes pareados.
 
+> **Nota de execução (30/12/2026):** a regra 3 mudou na prática. Para permitir retomar execuções longas após quedas, o script `scripts/run_v2.py` avaliou cada prompt em `test.csv` logo depois de gerado e salvou o estado em disco. Nenhum resultado do teste foi usado para criar ou escolher prompts. Vale notar também que estas 479 linhas são o mesmo `test.csv` da Fase 1, e este protocolo entrou no GitHub no mesmo commit dos resultados.
+
 ## Sub-experimentos
 
 ### 2.1 Decomposição da Variância e Seleção Best-of-K (`variance`)

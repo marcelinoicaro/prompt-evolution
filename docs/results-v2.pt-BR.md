@@ -33,7 +33,7 @@ O Baseline A cometeu `16` erros nos 120 exemplos de `evolution.csv` (EN). Separa
 | **Combinado** (todos os 20 candidatos) | `90,11%` → **79,43%** (`±1,24`) | `91,45%` → **79,89%** (`±1,44`) | `92,11%` → **80,15%** (`±1,33`) |
 
 - Escolher o melhor de `K = 3–5` reescritas sobre uma amostra **fixa** de erros trouxe ganho modesto no teste (`+0,78 pp`) e reduziu o desvio padrão (`0,90 → 0,63 pp`).
-- Entre amostras **diferentes** de erros (Fator B), selecionar na validação de 120 exemplos reduziu a acurácia esperada no teste (`78,89% → 78,20%`) — porém essa queda dependeu de um único prompt fora da curva (`resamp8_t0_r5`: `90,83%` na validação e `76,62%` no teste). Sem ele, o Melhor-de-5 melhorou levemente o Fator B (`79,13% → 79,61%`). O resultado vale como exemplo concreto de risco ao selecionar candidatos numa validação pequena de 120 linhas.
+- Entre amostras **diferentes** de erros (Fator B), selecionar na validação de 120 exemplos reduziu a acurácia esperada no teste (`78,89% → 78,20%`) — porém essa queda dependeu de um único prompt fora da curva (`resamp8_t0_r5`: `90,83%` na validação e `76,62%` no teste). Sem ele, testando todas as 126 combinações exatas (com desempate por `(val_acc, -prompt_chars)`), o Melhor-de-5 melhorou levemente o Fator B (`79,15% → 79,71%`). O resultado vale como exemplo concreto de risco ao selecionar candidatos numa validação pequena de 120 linhas.
 
 ---
 
@@ -102,7 +102,7 @@ O Braço D foi reexecutado usando erros medidos no conjunto **não revisado** `d
 | `s44` | 17 (`3/8`) | 85,00% | 76,41% | `[72,4%, 80,0%]` | 0,7623 | `+2,51 pp` (`0,0730`) | `+1,67 pp` (`0,2430`) |
 | **Média** | — | **86,94%** | **75,99%** | — | **0,7595** | **+2,09 pp** `[−0,07, +4,24]` | **+2,85 pp** `[+1,46, +4,31]` |
 
-- **Bastaram poucos exemplos ruins:** apenas **21** das 47 trocas estavam em `evolution.csv`, e só **2 a 4 dos 8 erros** mostrados ao otimizador em cada execução eram mensagens trocadas — mesmo assim, as 3 execuções sujas em inglês (`73,70%–75,57%`) ficaram abaixo de **todas as 20** novas reflexões limpas do Exp 2.1 (`76,62%–81,63%`).
+- **Poucas linhas trocadas na amostra e comparação com execuções limpas:** apenas **21** das 47 trocas estavam em `evolution.csv`, e só **2 a 4 dos 8 erros** mostrados ao otimizador em cada execução eram mensagens trocadas (embora os demais erros do lote também tenham mudado entre as versões). As 3 execuções sujas em inglês (`73,70%–75,57%`) ficaram abaixo de **todas as 20** novas reflexões limpas do Exp 2.1 (`76,62%–81,63%`); entre as 3 execuções limpas originais, a `s44` empatou com a suja em `75,57%`.
 - **Pares de confusão:** em `test.csv` (EN, média de erros por seed), o Braço D sujo errou mais que o limpo em `beneficiary_not_allowed → failed_transfer` (`15,7` vs. `12,0`), `reverted_card_payment? → declined_card_payment` (`11,3` vs. `7,0`), `top_up_reverted → top_up_failed` (`12,3` vs. `10,0`) e `pending_transfer → transfer_timing` (`8,7` vs. `6,3`). Essas quatro intenções somam 20 das 47 trocas totais; a intenção mais trocada no geral (`declined_transfer`, 11 trocas entre evolução e validação) não apresentou erro extra no par `declined_transfer → declined_card_payment` (`10,7` vs. `10,7`).
 - **Conclusão:** limpar os rótulos de evolução **não** prejudicou a transferência para o `test.csv` oficial intacto — foi o que fez a reflexão funcionar. O Braço D limpo venceu o sujo por **`+3,06 pp` (`[+1,32, +4,87]`) em EN** e **`+2,85 pp` (`[+1,46, +4,31]`) em PT-BR**.
 

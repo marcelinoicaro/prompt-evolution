@@ -37,7 +37,7 @@ Official `test.csv` summary (479 examples):
 
 - [docs/results.md](docs/results.md) & [docs/results-v2.md](docs/results-v2.md): full results for Phase 1 (Arms A–D, 5× stress test) and Phase 2 (variance decomposition, self-reflection, cross-model portability, clean vs. dirty labels, and production abstention).
 - [results/](results/README.md): sanitized public results archive (`summary*.json` and `test_predictions*.json`) to re-verify every metric and chart offline.
-- [docs/experiments.md](docs/experiments.md) & [docs/experiments-v2.md](docs/experiments-v2.md): the pre-registered protocols and experimental designs.
+- [docs/experiments.md](docs/experiments.md) & [docs/experiments-v2.md](docs/experiments-v2.md): the experimental designs and protocols written before running the tests.
 - [data/README.md](data/README.md): the datasets, how they were built and their known problems.
 - `data/`: the final sets, the original files and the review log.
 - `src/prompt_evolution/`: Vertex AI client, local budget cap, genetic operators, evolution engine, and metrics.

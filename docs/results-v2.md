@@ -34,6 +34,7 @@ Baseline A made `16` errors across the 120 rows of `evolution.csv` (EN). We sepa
 
 - Picking the best of `K = 3–5` rewrites on a **fixed** error sample modestly improved test accuracy (`+0.78 pp`) and narrowed SD (`0.90 → 0.63 pp`).
 - Across **different** error samples (Factor B), selecting on 120 validation rows dropped expected test accuracy (`78.89% → 78.20%`)—though that drop depended on a single outlier (`resamp8_t0_r5`: `90.83%` val, `76.62%` test). Excluding that one prompt and averaging across all 126 exact combinations (using the `(val_acc, -prompt_chars)` tie-breaker), Best-of-5 modestly improved Factor B (`79.15% → 79.71%`). This illustrates a concrete risk when ranking candidates on a small 120-row validation set.
+- **Validation winner stability (bootstrap over the 120 validation rows, reproducible from `results/val_predictions_v2.json`):** in Factor A, validation scores spread across an 8-message range (`105/120` to `113/120`, `87.50%–94.17%`), and across 100 fixed 5-candidate draws (500 validation bootstraps each) the original validation winner stayed #1 **72.4%** of the time (across all 10 candidates, just two prompts—`r9` at `52.7%` and `r1` at `38.9%`—accounted for `91.6%` of wins). In Factor B, all 10 prompts sat inside a 2-message band (`107/120` to `109/120`, `89.17%–90.83%`): the original winner of a fixed 5-candidate draw stayed #1 only **36.0%** of the time, and on average **4.27 of the 5 candidates** won at least 5% of resamples (across all 10, the top prompt won only `22.9%` of resamples and 7 of 10 reached `>= 5%`).
 
 ---
 

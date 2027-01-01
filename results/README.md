@@ -6,6 +6,7 @@ This directory contains sanitized, reproducible result summaries exported from l
 - `test_predictions.json`: Phase 1 per-example predictions on the 479-row official `test.csv` for every evaluated prompt, allowing independent verification of all accuracies, macro F1s, exact McNemar p-values, and paired bootstrap confidence intervals.
 - `summary_v2.json`: Phase 2 metrics, variance decomposition (`N=10`), Best-of-K validation simulations, self-reflection (`gemini-3.8-flash`), cross-model portability (`gemini-helium`), dirty vs. clean label reflection, and production abstention/calibration routing costs.
 - `test_predictions_v2.json`: Phase 2 per-example predictions (including calibrated `runner_up`, `confidence`, and `should_escalate` outputs for Experiment 2.5) on `test.csv`.
+- `val_predictions_v2.json`: Per-example predictions on the 120-row `validation.csv` for all 20 Experiment 2.1 prompts (Factor A and Factor B), enabling offline verification of the Best-of-K validation winner stability bootstrap.
 
 To regenerate all figures in `docs/figures/` directly from these files (zero cloud calls):
 

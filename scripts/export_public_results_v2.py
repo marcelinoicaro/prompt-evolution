@@ -19,7 +19,8 @@ import random
 import statistics
 from collections import Counter
 
-from prompt_evolution.config import DATA_DIR, REPO_ROOT, RUNS_DIR
+from prompt_evolution.config import CACHE_DIR, DATA_DIR, REPO_ROOT, RUNS_DIR
+from prompt_evolution.data import load_split
 from prompt_evolution.metrics import paired_comparison
 
 RESULTS_DIR = REPO_ROOT / "results"
@@ -119,6 +120,111 @@ def top_error_pairs(preds_list: list[list[dict]], top_k: int = 10) -> list[dict]
     ]
 
 
+def compute_val_winner_stability(e21: dict) -> tuple[dict, dict]:
+    """Compute offline bootstrap stability of Best-of-K validation winners for Exp 2.1.
+
+    Reads cached individual validation predictions from .cache/eval_cache.jsonl and returns:
+      - stability summary dict (for results/summary_v2.json)
+      - compact per-example validation predictions dict (for results/val_predictions_v2.json)
+    """
+    val_rows = load_split("validation")
+    cache_path = CACHE_DIR / "eval_cache.jsonl"
+    cache: dict[tuple[str, int], str] = {}
+    if cache_path.exists():
+        with cache_path.open(encoding="utf-8") as f:
+            for line in f:
+                rec = json.loads(line)
+                parts = rec["cache_key"].split("|")
+                if (
+                    len(parts) == 6
+                    and parts[0] == "gemini-3.8-flash"
+                    and parts[1] == "t=0.0"
+                    and parts[2] == "tl=LOW"
+                    and parts[4] == "en"
+                ):
+                    cache[(parts[3], int(parts[5]))] = rec["intent"]
+
+    def _build_pool(items: dict[str, dict], *, skip_tag: str | None = None):
+        pool = []
+        preds_out: dict[str, list[dict]] = {}
+        for tag, rec in items.items():
+            if tag == skip_tag:
+                continue
+            ph = rec["prompt_hash"]
+            vec: list[int] = []
+            compact: list[dict] = []
+            for ex in val_rows:
+                pred = cache.get((ph, ex.source_row))
+                if pred is None:
+                    raise KeyError(f"Missing cached EN validation pred for {tag} ({ph}) row {ex.source_row}")
+                ok = pred == ex.label("en")
+                vec.append(1 if ok else 0)
+                compact.append(
+                    {
+                        "source_row": ex.source_row,
+                        "true": ex.label("en"),
+                        "pred": pred,
+                        "correct": ok,
+                    }
+                )
+            pool.append((tag, rec, vec))
+            preds_out[tag] = compact
+        return pool, preds_out
+
+    fa_pool, fa_preds = _build_pool(e21["factor_a_by_tag"], skip_tag="fixed8_t0")
+    fb_pool, fb_preds = _build_pool(e21["factor_b_by_tag"])
+
+    n_val = len(val_rows)
+    rng = random.Random(42)
+
+    def _bootstrap_all10(pool) -> dict:
+        wins: Counter[str] = Counter()
+        for _ in range(2000):
+            idxs = [rng.randrange(n_val) for _ in range(n_val)]
+            winner = max((sum(v[i] for i in idxs), -r["prompt_chars"], t) for t, r, v in pool)[2]
+            wins[winner] += 1
+        top_tag, top_cnt = wins.most_common(1)[0]
+        return {
+            "n_resamples": 2000,
+            "val_correct_range": [min(sum(v) for _, _, v in pool), max(sum(v) for _, _, v in pool)],
+            "top_winner": top_tag,
+            "top_winner_share": round(top_cnt / 2000, 4),
+            "distinct_winners": len(wins),
+            "winners_ge_5pct": sum(1 for c in wins.values() if c >= 100),
+            "top_5_shares": {t: round(c / 2000, 4) for t, c in wins.most_common(5)},
+        }
+
+    def _bootstrap_fixed5(pool) -> dict:
+        orig_rates: list[float] = []
+        n_ge5: list[int] = []
+        for _ in range(100):
+            sub = rng.sample(pool, 5)
+            orig_w = max(sub, key=lambda x: (sum(x[2]), -x[1]["prompt_chars"]))[0]
+            wins: Counter[str] = Counter()
+            for _ in range(500):
+                idxs = [rng.randrange(n_val) for _ in range(n_val)]
+                winner = max((sum(v[i] for i in idxs), -r["prompt_chars"], t) for t, r, v in sub)[2]
+                wins[winner] += 1
+            orig_rates.append(wins[orig_w] / 500)
+            n_ge5.append(sum(1 for c in wins.values() if c >= 25))
+        return {
+            "n_fixed5_sets": 100,
+            "n_resamples_per_set": 500,
+            "mean_orig_winner_stay_rate": round(statistics.mean(orig_rates), 4),
+            "mean_candidates_ge_5pct": round(statistics.mean(n_ge5), 2),
+        }
+
+    stability = {
+        "n_val_examples": n_val,
+        "factor_a_all10": _bootstrap_all10(fa_pool),
+        "factor_b_all10": _bootstrap_all10(fb_pool),
+        "factor_a_fixed5": _bootstrap_fixed5(fa_pool),
+        "factor_b_fixed5": _bootstrap_fixed5(fb_pool),
+    }
+    val_preds = {"exp_2_1_variance": {"factor_a": fa_preds, "factor_b": fb_preds}}
+    return stability, val_preds
+
+
 def main() -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -176,6 +282,7 @@ def main() -> None:
 
     fa_sd = statistics.stdev(fa_stoch_accs)
     fb_sd = statistics.stdev(fb_accs)
+    val_stability, val_preds_v2 = compute_val_winner_stability(e21)
     exp_2_1_out = {
         "language": "en",
         "n_per_factor": len(fa_stoch_accs),
@@ -203,6 +310,7 @@ def main() -> None:
         "best_of_k_factor_a": e21["best_of_k_factor_a"],
         "best_of_k_factor_b": e21["best_of_k_factor_b"],
         "best_of_k_combined": e21["best_of_k_combined"],
+        "validation_winner_stability": val_stability,
     }
 
     # --- Exp 2.2: Self-Reflection ---
@@ -392,6 +500,9 @@ def main() -> None:
     )
     (RESULTS_DIR / "test_predictions_v2.json").write_text(
         json.dumps(test_preds_v2, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    (RESULTS_DIR / "val_predictions_v2.json").write_text(
+        json.dumps(val_preds_v2, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     print("Exported sanitized Phase 2 results to", RESULTS_DIR)
     print(

@@ -37,7 +37,7 @@ __pycache__/
 runs/
 results/local/
 
-# Article drafts and generated figures (kept local, not tracked)
-docs/article.md
-docs/article.pt-BR.md
+# Article drafts, editorial roadmaps, and generated figures (kept local, not tracked)
+docs/article*.md
+docs/editorial/
 docs/figures/

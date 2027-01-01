@@ -25,16 +25,19 @@ Suggested positioning: a teaching example that is ready to run on Google Cloud a
 | Gemini models and access | `gemini-3.8-flash` (classification) and `gemini-helium` (rewriting/reflection), via the `google-genai` SDK on Vertex AI with ADC (no API keys) — Approved |
 | Infrastructure and initial budget | Minimal Terraform in [infra/terraform/](infra/terraform/README.md) and $40 USD initial cap — Approved |
 | Baseline prompt (Arm A) | Completed — 74.95% EN / 73.90% PT-BR on `test.csv` |
-| Experiments 1–5 + Arm D (1-shot reflection, no GA) | Completed in $59.48 / $60.00 USD — see [docs/results.md](docs/results.md) and [results/](results/README.md) |
-| Evolution code (Arms A, B, C and D) | Complete in `src/prompt_evolution/` and `scripts/` |
+| Phase 1: Experiments 1–5 + Arm D (1-shot reflection, no GA) | Completed in $59.48 / $60.00 USD — see [docs/results.md](docs/results.md) and [results/](results/README.md) |
+| Phase 2: Stress-testing 1-shot reflection (Exps 2.1–2.5, `N = 10`) | Completed in $40.30 USD ($99.78 / $100.00 cumulative) — see [docs/results-v2.md](docs/results-v2.md) |
+| Evolution & Phase 2 code | Complete in `src/prompt_evolution/` and `scripts/` |
 
-Official `test.csv` summary (479 examples, 3-seed mean): **Reflective GA (77.31% EN / 78.91% PT-BR)** and **Arm D — single reflection without evolution (77.87% EN / 78.85% PT-BR, 23×–30× fewer optimization tokens and 20×–27× lower cost, excluding validation)** both beat **Blind GA (75.23% EN / 74.53% PT-BR)** and the **hand-written Baseline (74.95% EN / 73.90% PT-BR)**.
+Official `test.csv` summary (479 examples):
+- **Phase 1 (3-seed mean):** **Reflective GA (77.31% EN / 78.91% PT-BR)** and **Arm D — single reflection without evolution (77.87% EN / 78.85% PT-BR, 23×–30× fewer optimization tokens and 20×–27× lower cost, excluding validation)** both beat **Blind GA (75.23% EN / 74.53% PT-BR)** and the **hand-written Baseline (74.95% EN / 73.90% PT-BR)**.
+- **Phase 2 (pre-registered stress tests of Arm D):** error-sample selection drove **2.49× more variance** than rewrite stochasticity (`N = 10`); **self-reflection** (`gemini-3.8-flash` rewriting itself) matched or beat `gemini-helium` (**80.10%** EN / **78.57%** PT-BR); prompts **transferred unchanged** to `gemini-helium` (`+2.85 pp` EN / `+4.66 pp` PT-BR); reflecting on **unreviewed labels** collapsed the gain (`−0.14 pp` EN, `+3.06 pp` EN / `+2.85 pp` PT-BR behind clean labels); and enabling **calibrated abstention** improved both coverage and selective accuracy, cutting expected 3× routing cost by **13.9%–17.0%** vs. calibrated baseline (**22.7%–24.5%** vs. forced routing).
 
 ## What is here
 
-- [docs/results.md](docs/results.md): full results across Arms A–D, 5× stress test, and paired statistics.
-- [results/](results/README.md): sanitized public results archive (`summary.json` and `test_predictions.json`) to re-verify every metric and chart offline.
-- [docs/experiments.md](docs/experiments.md): the experiments and the evaluation protocol.
+- [docs/results.md](docs/results.md) & [docs/results-v2.md](docs/results-v2.md): full results for Phase 1 (Arms A–D, 5× stress test) and Phase 2 (variance decomposition, self-reflection, cross-model portability, clean vs. dirty labels, and production abstention).
+- [results/](results/README.md): sanitized public results archive (`summary*.json` and `test_predictions*.json`) to re-verify every metric and chart offline.
+- [docs/experiments.md](docs/experiments.md) & [docs/experiments-v2.md](docs/experiments-v2.md): the pre-registered protocols and experimental designs.
 - [data/README.md](data/README.md): the datasets, how they were built and their known problems.
 - `data/`: the final sets, the original files and the review log.
 - `src/prompt_evolution/`: Vertex AI client, local budget cap, genetic operators, evolution engine, and metrics.
@@ -50,7 +53,7 @@ Official `test.csv` summary (479 examples, 3-seed mean): **Reflective GA (77.31%
 
 ## Reproducing and next steps
 
-- **Re-verify statistics and regenerate figures offline ($0 cloud cost):** `uv sync --extra charts && uv run python scripts/generate_charts.py` from [results/summary.json](results/summary.json) and [results/test_predictions.json](results/test_predictions.json).
+- **Re-verify statistics and regenerate figures offline ($0 cloud cost):** `uv sync --extra charts && uv run python scripts/generate_charts.py && uv run python scripts/generate_charts_v2.py` from [results/](results/README.md).
 - **Run on your own GCP project:** follow [infra/terraform/README.md](infra/terraform/README.md), copy `.env.example` to `.env`, and run the scripts in `scripts/`.
 - **Planned follow-up study:** testing reflection and evolution on a privacy task (PUPA).
 

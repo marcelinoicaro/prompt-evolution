@@ -24,6 +24,18 @@ class ClassificationResult:
 
 
 @dataclass(frozen=True)
+class CalibratedClassificationResult:
+    intent: str
+    runner_up: str
+    confidence: str
+    should_escalate: bool
+    raw_text: str
+    model_version: str
+    usage: TokenUsage
+    estimated_usd: float
+
+
+@dataclass(frozen=True)
 class JsonGenerationResult:
     data: dict
     raw_text: str
@@ -233,3 +245,113 @@ class VertexGeminiClient:
                 raise
 
         raise RuntimeError(f"JSON generation ({purpose}) failed after {max_retries} retries: {last_err}")
+
+    def classify_calibrated(
+        self,
+        *,
+        system_instruction: str,
+        message_text: str,
+        labels: list[str],
+        model: str | None = None,
+        temperature: float = 0.0,
+        thinking_level: str | None = "LOW",
+        max_output_tokens: int = 1024,
+        max_retries: int = 8,
+    ) -> CalibratedClassificationResult:
+        """Calibrated classification returning top-2 intents, confidence, and escalation flag."""
+        target_model = model or self.settings.classifier_model
+        schema = {
+            "type": "OBJECT",
+            "properties": {
+                "intent": {"type": "STRING", "enum": labels},
+                "runner_up": {"type": "STRING", "enum": labels},
+                "confidence": {"type": "STRING", "enum": ["high", "medium", "low"]},
+                "should_escalate": {"type": "BOOLEAN"},
+            },
+            "required": ["intent", "runner_up", "confidence", "should_escalate"],
+        }
+        augmented_system = (
+            system_instruction
+            + "\n\nFor calibrated routing, return JSON with keys: "
+            '"intent" (best label), "runner_up" (second most plausible label), '
+            '"confidence" ("high", "medium", or "low"), and "should_escalate" '
+            "(true when the message is genuinely ambiguous between two or more intents)."
+        )
+        config_kwargs: dict = {
+            "system_instruction": augmented_system,
+            "temperature": temperature,
+            "max_output_tokens": max_output_tokens,
+            "response_mime_type": "application/json",
+            "response_schema": schema,
+        }
+        if thinking_level is not None:
+            config_kwargs["thinking_config"] = types.ThinkingConfig(
+                thinking_level=types.ThinkingLevel(thinking_level)
+            )
+        config = types.GenerateContentConfig(**config_kwargs)
+
+        last_err: Exception | None = None
+        for attempt in range(max_retries):
+            self.budget.check_can_spend()
+            try:
+                response = self._client.models.generate_content(
+                    model=target_model,
+                    contents=message_text,
+                    config=config,
+                )
+                usage = self._extract_usage(response)
+                usd = self.budget.record(target_model, "classify_calibrated", usage)
+                raw_text = (response.text or "").strip()
+                data = json.loads(raw_text)
+                if not isinstance(data, dict):
+                    raise TypeError(f"Expected JSON object, got {type(data).__name__}")
+                intent = str(data.get("intent", "")).strip()
+                runner_up = str(data.get("runner_up", "")).strip()
+                confidence = str(data.get("confidence", "low")).strip().lower()
+                should_escalate = bool(data.get("should_escalate", False))
+                if intent not in labels:
+                    intent = "__INVALID__"
+                if runner_up not in labels:
+                    runner_up = "__INVALID__"
+                if confidence not in ("high", "medium", "low"):
+                    confidence = "low"
+                model_version = str(getattr(response, "model_version", "") or target_model)
+                return CalibratedClassificationResult(
+                    intent=intent,
+                    runner_up=runner_up,
+                    confidence=confidence,
+                    should_escalate=should_escalate,
+                    raw_text=raw_text,
+                    model_version=model_version,
+                    usage=usage,
+                    estimated_usd=usd,
+                )
+            except (errors.APIError, json.JSONDecodeError, TypeError) as exc:
+                last_err = exc
+                status = getattr(exc, "code", None)
+                retryable = isinstance(exc, (json.JSONDecodeError, TypeError)) or status in (
+                    408,
+                    429,
+                    500,
+                    502,
+                    503,
+                    504,
+                )
+                if retryable and attempt + 1 < max_retries:
+                    delay = min(2.0 ** (attempt + 1), 45.0) + random.uniform(0.5, 2.5)
+                    time.sleep(delay)
+                    continue
+                raise
+            except BudgetExceededError:
+                raise
+            except Exception as exc:
+                last_err = exc
+                if attempt + 1 < max_retries:
+                    delay = min(2.0 ** (attempt + 1), 45.0) + random.uniform(0.5, 2.5)
+                    time.sleep(delay)
+                    continue
+                raise
+
+        raise RuntimeError(
+            f"Calibrated classification failed after {max_retries} retries: {last_err}"
+        )

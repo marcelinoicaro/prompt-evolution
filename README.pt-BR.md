@@ -25,16 +25,19 @@ Posicionamento sugerido: um exemplo didático, pronto para rodar no Google Cloud
 | Modelo do Gemini e acesso | `gemini-3.8-flash` (classificação) e `gemini-helium` (reescrita/reflexão), via SDK `google-genai` no Vertex AI com ADC (sem API key) — Aprovado |
 | Infraestrutura e orçamento inicial | Terraform mínimo em [infra/terraform/](infra/terraform/README.md) e teto inicial de US$ 40 — Aprovado |
 | Prompt de base (Braço A) | Concluído — 74,95% EN / 73,90% PT-BR em `test.csv` |
-| Experimentos 1–5 + Braço D (1 reflexão sem evolução) | Concluídos em US$ 59,48 / US$ 60,00 — veja [docs/results.pt-BR.md](docs/results.pt-BR.md) e [results/](results/README.md) |
-| Código da evolução (Braços A, B, C e D) | Completo em `src/prompt_evolution/` e `scripts/` |
+| Fase 1: Experimentos 1–5 + Braço D (1 reflexão sem evolução) | Concluídos em US$ 59,48 / US$ 60,00 — veja [docs/results.pt-BR.md](docs/results.pt-BR.md) e [results/](results/README.md) |
+| Fase 2: Testes de estresse da 1 reflexão (Exps 2.1–2.5, `N = 10`) | Concluídos em US$ 40,30 (US$ 99,78 / US$ 100,00 acumulado) — veja [docs/results-v2.pt-BR.md](docs/results-v2.pt-BR.md) |
+| Código da evolução e Fase 2 | Completo em `src/prompt_evolution/` e `scripts/` |
 
-Resumo dos resultados em `test.csv` (479 exemplos, média de 3 seeds): **Reflexão GA (77,31% EN / 78,91% PT-BR)** e **Braço D — 1 única reflexão sem evolução (77,87% EN / 78,85% PT-BR, 23×–30× menos tokens e 20×–27× menor custo de otimização, sem contar a validação)** superaram **Evolução às cegas (75,23% EN / 74,53% PT-BR)** e o **Baseline à mão (74,95% EN / 73,90% PT-BR)**.
+Resumo dos resultados em `test.csv` (479 exemplos):
+- **Fase 1 (média de 3 seeds):** **Reflexão GA (77,31% EN / 78,91% PT-BR)** e **Braço D — 1 única reflexão sem evolução (77,87% EN / 78,85% PT-BR, 23×–30× menos tokens e 20×–27× menor custo de otimização, sem contar a validação)** superaram **Evolução às cegas (75,23% EN / 74,53% PT-BR)** e o **Baseline à mão (74,95% EN / 73,90% PT-BR)**.
+- **Fase 2 (testes pré-registrados do Braço D):** a escolha dos 8 erros gerou **2,49× mais variância** que a estocasticidade da reescrita (`N = 10`); **autorreflexão** (`gemini-3.8-flash` reescrevendo a si mesmo) empatou ou venceu `gemini-helium` (**80,10%** EN / **78,57%** PT-BR); prompts **transferiram intactos** para `gemini-helium` (`+2,85 pp` EN / `+4,66 pp` PT-BR); refletir em **rótulos sem revisão** zerou o ganho em EN (`−0,14 pp`, ficando `3,06 pp` EN / `2,85 pp` PT-BR atrás dos rótulos limpos); e ativar **abstenção calibrada** aumentou cobertura e acurácia seletiva ao mesmo tempo, cortando o custo esperado (`3×`) em **13,9%–17,0%** vs. baseline calibrado (**22,7%–24,5%** vs. roteamento forçado).
 
 ## O que há aqui
 
-- [docs/results.pt-BR.md](docs/results.pt-BR.md): resultados finais dos Braços A–D, escala 5× e testes pareados.
-- [results/](results/README.md): arquivo público sanitizado (`summary.json` e `test_predictions.json`) para recalcular métricas e gráficos sem chamadas à nuvem.
-- [docs/experiments.pt-BR.md](docs/experiments.pt-BR.md): os experimentos e o protocolo de avaliação.
+- [docs/results.pt-BR.md](docs/results.pt-BR.md) e [docs/results-v2.pt-BR.md](docs/results-v2.pt-BR.md): resultados completos da Fase 1 (Braços A–D, escala 5×) e da Fase 2 (variância, autorreflexão, portabilidade, rótulos sujos vs. limpos e abstenção em produção).
+- [results/](results/README.md): arquivo público sanitizado (`summary*.json` e `test_predictions*.json`) para recalcular métricas e gráficos sem chamadas à nuvem.
+- [docs/experiments.pt-BR.md](docs/experiments.pt-BR.md) e [docs/experiments-v2.pt-BR.md](docs/experiments-v2.pt-BR.md): protocolos pré-registrados e desenho dos experimentos.
 - [data/README.pt-BR.md](data/README.pt-BR.md): os datasets, como foram montados e os problemas conhecidos.
 - `data/`: os conjuntos finais, os arquivos originais e o registro da revisão.
 - `src/prompt_evolution/`: código-fonte do cliente Vertex AI, controle de orçamento, operadores genéticos, motor de evolução e métricas.
@@ -50,7 +53,7 @@ Resumo dos resultados em `test.csv` (479 exemplos, média de 3 seeds): **Reflex�
 
 ## Como reproduzir e próximos passos
 
-- **Recalcular estatísticas e figuras offline (custo zero):** `uv sync --extra charts && uv run python scripts/generate_charts.py` usando [results/summary.json](results/summary.json) e [results/test_predictions.json](results/test_predictions.json).
+- **Recalcular estatísticas e figuras offline (custo zero):** `uv sync --extra charts && uv run python scripts/generate_charts.py && uv run python scripts/generate_charts_v2.py` usando [results/](results/README.md).
 - **Rodar os experimentos no seu projeto GCP:** siga [infra/terraform/README.md](infra/terraform/README.md), copie `.env.example` para `.env` e rode os scripts em `scripts/`.
 - **Próximo estudo planejado:** aplicar reflexão e evolução a uma tarefa de privacidade (PUPA).
 

@@ -155,3 +155,69 @@ def paired_comparison(
         "both_wrong": both_wrong,
         "mcnemar_exact_p": round(p_value, 4),
     }
+
+
+def compute_abstention_metrics(
+    records: Sequence[dict],
+    *,
+    error_penalties: Sequence[float] = (3.0, 5.0),
+) -> dict:
+    """Compute selective accuracy, coverage, top-2 recall, and expected routing cost.
+
+    Each record requires: 'true', 'pred', 'runner_up', 'confidence', 'should_escalate'.
+    Escalation policy can be evaluated both on model's explicit 'should_escalate' flag
+    and on confidence thresholds ('high_only' = auto-route only when confidence == 'high').
+    """
+    n = len(records)
+    if n == 0:
+        raise ValueError("Cannot compute abstention metrics on empty records.")
+
+    top1_correct = sum(1 for r in records if r["true"] == r["pred"])
+    top2_correct = sum(
+        1 for r in records if r["true"] == r["pred"] or r["true"] == r["runner_up"]
+    )
+
+    by_conf: dict[str, dict[str, float | int]] = {}
+    for level in ("high", "medium", "low"):
+        sub = [r for r in records if r["confidence"] == level]
+        c = sum(1 for r in sub if r["true"] == r["pred"])
+        by_conf[level] = {
+            "count": len(sub),
+            "share": round(len(sub) / n, 4),
+            "accuracy": round(c / len(sub), 4) if sub else 0.0,
+        }
+
+    def eval_policy(escalate_fn) -> dict:
+        auto = [r for r in records if not escalate_fn(r)]
+        esc = [r for r in records if escalate_fn(r)]
+        auto_ok = sum(1 for r in auto if r["true"] == r["pred"])
+        auto_err = len(auto) - auto_ok
+        esc_top2 = sum(
+            1 for r in esc if r["true"] == r["pred"] or r["true"] == r["runner_up"]
+        )
+        costs = {
+            f"cost_err_{int(p)}x": round((len(esc) * 1.0 + auto_err * p) / n, 4)
+            for p in error_penalties
+        }
+        return {
+            "coverage": round(len(auto) / n, 4),
+            "escalated_count": len(esc),
+            "selective_accuracy": round(auto_ok / len(auto), 4) if auto else 0.0,
+            "escalated_top2_recall": round(esc_top2 / len(esc), 4) if esc else 0.0,
+            **costs,
+        }
+
+    forced_costs = {
+        f"cost_err_{int(p)}x": round(((n - top1_correct) * p) / n, 4)
+        for p in error_penalties
+    }
+
+    return {
+        "n": n,
+        "forced_top1_accuracy": round(top1_correct / n, 4),
+        "top2_recall": round(top2_correct / n, 4),
+        "forced_routing_costs": forced_costs,
+        "by_confidence": by_conf,
+        "policy_should_escalate": eval_policy(lambda r: bool(r["should_escalate"])),
+        "policy_high_conf_only": eval_policy(lambda r: r["confidence"] != "high"),
+    }

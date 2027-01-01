@@ -8,6 +8,8 @@ This directory contains sanitized, reproducible result summaries exported from l
 - `test_predictions_v2.json`: Phase 2 per-example predictions (including calibrated `runner_up`, `confidence`, and `should_escalate` outputs for Experiment 2.5) on `test.csv`.
 - `val_predictions_v2.json`: Per-example predictions on the 120-row `validation.csv` for all 20 Experiment 2.1 prompts (Factor A and Factor B), enabling offline verification of the Best-of-K validation winner stability bootstrap.
 
+**Offline recomputation note:** all JSON files in `results/` are self-contained—you can independently recompute every accuracy, macro F1, McNemar p-value, paired bootstrap CI, routing cost, and validation-stability bootstrap directly from `summary*.json`, `test_predictions*.json`, and `val_predictions_v2.json`. The export scripts (`scripts/export_public_results*.py`) read local gitignored `runs/` and `.cache/` logs created during cloud execution, so they are only needed when regenerating this archive after a new cloud run.
+
 To regenerate all figures in `docs/figures/` directly from these files (zero cloud calls):
 
 ```bash

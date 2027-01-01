@@ -11,7 +11,7 @@ This document pre-registers all five follow-up experiments designed to test the 
 3. `test.csv` (479 rows) is evaluated **once** per experiment wave after all prompts are frozen.
 4. Every run logs full token counts, estimated USD cost, prompt length, per-class F1, and per-example predictions for paired statistical tests.
 
-> **Execution note (2026-12-30):** Rule 3 changed in implementation. To make long runs resumable after interruptions, `scripts/run_v2.py` evaluated each prompt on `test.csv` right after it was generated and checkpointed the result to disk. No test result was ever used to create or select any prompt. Note also that these 479 rows are the same `test.csv` used in Phase 1, and this protocol entered GitHub in the same commit as the results.
+> **Execution note (2027-01-01):** Rule 3 changed during the 2026-12-30 run. To make long runs resumable after interruptions, `scripts/run_v2.py` evaluated each prompt on `test.csv` right after it was generated and checkpointed the result to disk. No test result was ever used to create or select any prompt. Note also that these 479 rows are the same `test.csv` used in Phase 1, and this protocol entered GitHub in the same commit as the results.
 
 ## Sub-Experiments
 

@@ -41,9 +41,15 @@ def load(en_path, pt_path):
     rows = []
     for i, (e, p) in enumerate(zip(en, pt)):
         assert names.setdefault(e["category"], p["rotulo"]) == p["rotulo"], i
-        rows.append(dict(source_row=i, text_en=" ".join(e["text"].split()),
-                         text_pt=" ".join(p["frase"].split()),
-                         intent=e["category"], intent_pt=p["rotulo"]))
+        rows.append(
+            {
+                "source_row": i,
+                "text_en": " ".join(e["text"].split()),
+                "text_pt": " ".join(p["frase"].split()),
+                "intent": e["category"],
+                "intent_pt": p["rotulo"],
+            }
+        )
     return rows
 
 

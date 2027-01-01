@@ -13,6 +13,7 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -34,6 +35,9 @@ SKY = "#0284C7"
 INDIGO = "#4F46E5"
 CORAL = "#DC2626"
 CORAL_LIGHT = "#FEE2E2"
+BLUE = "#1D4ED8"
+BLUE_LIGHT = "#DBEAFE"
+INDIGO_LIGHT = "#E0E7FF"
 
 plt.rcParams.update(
     {
@@ -819,14 +823,328 @@ def make_fig8_abstention_routing_cost(v2: dict, lang: str = "en") -> None:
     save_both(fig, "fig8_abstention_routing_cost", lang)
 
 
+def _draw_box(
+    ax: plt.Axes,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    title: str,
+    body: str,
+    *,
+    facecolor: str = "#F8FAFC",
+    edgecolor: str = "#94A3B8",
+    title_color: str = DARK,
+    lw: float = 1.4,
+) -> None:
+    patch = mpatches.FancyBboxPatch(
+        (x, y),
+        w,
+        h,
+        boxstyle="round,pad=0.008,rounding_size=0.02",
+        facecolor=facecolor,
+        edgecolor=edgecolor,
+        linewidth=lw,
+        zorder=2,
+    )
+    ax.add_patch(patch)
+    ax.text(
+        x + w / 2,
+        y + h * 0.72,
+        title,
+        ha="center",
+        va="center",
+        fontsize=10.0,
+        fontweight="bold",
+        color=title_color,
+        zorder=3,
+    )
+    ax.text(
+        x + w / 2,
+        y + h * 0.30,
+        body,
+        ha="center",
+        va="center",
+        fontsize=8.3,
+        color=MUTED,
+        linespacing=1.35,
+        zorder=3,
+        parse_math=False,
+    )
+
+
+def _arrow(
+    ax: plt.Axes,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    label: str = "",
+    *,
+    color: str = "#475569",
+    rad: float = 0.0,
+    lx: float | None = None,
+    ly: float | None = None,
+) -> None:
+    ax.annotate(
+        "",
+        xy=(x2, y2),
+        xytext=(x1, y1),
+        arrowprops={
+            "arrowstyle": "-|>,head_length=0.55,head_width=0.35",
+            "color": color,
+            "lw": 1.5,
+            "connectionstyle": f"arc3,rad={rad}",
+        },
+        zorder=4,
+    )
+    if label:
+        tx = (x1 + x2) / 2 if lx is None else lx
+        ty = (y1 + y2) / 2 if ly is None else ly
+        ax.text(
+            tx,
+            ty,
+            label,
+            ha="center",
+            va="center",
+            fontsize=7.9,
+            color=color,
+            fontweight="bold",
+            bbox={"boxstyle": "round,pad=0.18", "facecolor": "white", "edgecolor": "none", "alpha": 0.9},
+            zorder=5,
+        )
+
+
+def make_fig_v2_architecture(lang: str = "en") -> None:
+    """Phase 2 Architecture diagram on Google Cloud Vertex AI (EN and PT-BR)."""
+    pt = lang == "pt"
+    fig, ax = plt.subplots(figsize=(11.6, 6.1))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    ax.text(
+        0.02,
+        0.965,
+        "Arquitetura da Fase 2 no Google Cloud Vertex AI"
+        if pt
+        else "Phase 2 Architecture on Google Cloud Vertex AI",
+        fontsize=14.2,
+        fontweight="bold",
+        color=DARK,
+        ha="left",
+        va="top",
+    )
+    ax.text(
+        0.02,
+        0.918,
+        "Autenticação sem chaves via ADC, retomada por prompt, cache local e proteção de orçamento em duas camadas (Terraform mínimo)"
+        if pt
+        else "Keyless ADC authentication, resumable per-prompt checkpoints, local cache, and two-layer budget protection (minimal Terraform)",
+        fontsize=9.2,
+        color=MUTED,
+        ha="left",
+        va="top",
+    )
+
+    local_bg = mpatches.FancyBboxPatch(
+        (0.02, 0.08),
+        0.54,
+        0.79,
+        boxstyle="round,pad=0.01,rounding_size=0.02",
+        facecolor="#F8FAFC",
+        edgecolor="#CBD5E1",
+        linewidth=1.2,
+        linestyle="--",
+        zorder=1,
+    )
+    ax.add_patch(local_bg)
+    ax.text(
+        0.04,
+        0.845,
+        "Executor Python local (scripts/run_v2.py)" if pt else "Local Python Runner (scripts/run_v2.py)",
+        fontsize=9.5,
+        fontweight="bold",
+        color="#334155",
+    )
+
+    gcp_bg = mpatches.FancyBboxPatch(
+        (0.61, 0.08),
+        0.37,
+        0.79,
+        boxstyle="round,pad=0.01,rounding_size=0.02",
+        facecolor="#F0F9FF",
+        edgecolor="#7DD3FC",
+        linewidth=1.3,
+        linestyle="--",
+        zorder=1,
+    )
+    ax.add_patch(gcp_bg)
+    ax.text(
+        0.63,
+        0.845,
+        "Projeto Google Cloud (Terraform)" if pt else "Google Cloud Project (Terraform Managed)",
+        fontsize=9.5,
+        fontweight="bold",
+        color=BLUE,
+    )
+
+    _draw_box(
+        ax,
+        0.045,
+        0.61,
+        0.23,
+        0.19,
+        "1. Conjuntos de dados" if pt else "1. Dataset Splits",
+        "evolution.csv e draft/ (120)\nvalidation.csv (120, Melhor-de-K)\ntest.csv (479, só avaliação)"
+        if pt
+        else "evolution.csv & draft/ (120)\nvalidation.csv (120, Best-of-K)\ntest.csv (479, eval only)",
+        facecolor="#FFFFFF",
+        edgecolor="#64748B",
+    )
+    _draw_box(
+        ax,
+        0.305,
+        0.61,
+        0.23,
+        0.19,
+        "2. Cinco testes de estresse" if pt else "2. Five Stress Tests",
+        "2.1 Variância  |  2.2 Autorreflexão\n2.3 Troca de modelo  |  2.4 Rótulos\n2.5 Encaminhamento e confiança"
+        if pt
+        else "2.1 Variance  |  2.2 Self-Reflect\n2.3 Model Swap  |  2.4 Dirty Labels\n2.5 Calibrated Abstention",
+        facecolor=AMBER_LIGHT,
+        edgecolor=AMBER,
+        title_color="#92400E",
+    )
+    _draw_box(
+        ax,
+        0.045,
+        0.35,
+        0.23,
+        0.19,
+        "Cache e retomada" if pt else "Cache & Checkpoints",
+        "eval_cache*.jsonl (0 custo dup.)\nv2_state.json (salvo por prompt)\nNenhum dado de teste realimenta"
+        if pt
+        else "eval_cache*.jsonl (0 dup spend)\nv2_state.json (saved per prompt)\nNo test result feeds back",
+        facecolor=TEAL_LIGHT,
+        edgecolor=TEAL,
+        title_color=TEAL,
+    )
+    _draw_box(
+        ax,
+        0.305,
+        0.35,
+        0.23,
+        0.19,
+        "Teto rígido local" if pt else "Local Hard Spend Cap",
+        "spend_ledger.jsonl (corte rígido)\nF1: US$ 59,48 | F2: US$ 40,30\nAcumulado: US$ 99,78 / US$ 100"
+        if pt
+        else "spend_ledger.jsonl (hard stop)\nPhase 1: $59.48 | Phase 2: $40.30\nCumulative: $99.78 / $100",
+        facecolor=CORAL_LIGHT,
+        edgecolor=CORAL,
+        title_color="#991B1B",
+    )
+    _draw_box(
+        ax,
+        0.045,
+        0.12,
+        0.49,
+        0.15,
+        "Arquivo público sanitizado e estatísticas (results/)"
+        if pt
+        else "Sanitized Public Archive & Paired Statistics (results/)",
+        "summary_v2.json e test_predictions_v2.json (reprodutível offline, US$ 0)\nIC Wilson 95%, McNemar exato, bootstrap pareado e custos 3x / 5x"
+        if pt
+        else "summary_v2.json & test_predictions_v2.json (offline reproducible at $0)\nWilson 95% CI, exact McNemar p-value, paired bootstrap & 3x / 5x costs",
+        facecolor="#FFFFFF",
+        edgecolor="#94A3B8",
+    )
+
+    _draw_box(
+        ax,
+        0.64,
+        0.59,
+        0.31,
+        0.21,
+        "Vertex AI (location=global)",
+        "gemini-3.8-flash: classificador (LOW),\nautorreflexão e JSON calibrado\ngemini-helium: otimizador e troca (MINIMAL)"
+        if pt
+        else "gemini-3.8-flash: classifier (LOW),\nself-reflection & calibrated JSON\ngemini-helium: optimizer & swap (MINIMAL)",
+        facecolor=BLUE_LIGHT,
+        edgecolor=BLUE,
+        title_color=BLUE,
+    )
+    _draw_box(
+        ax,
+        0.64,
+        0.35,
+        0.31,
+        0.18,
+        "IAM sem chaves e ADC" if pt else "Keyless IAM & ADC Auth",
+        "SDK google-genai (vertexai=True)\nSA mínimo privilégio: roles/aiplatform.user\nZero API keys • Zero arquivos JSON de SA"
+        if pt
+        else "google-genai SDK (vertexai=True)\nLeast-privilege SA: roles/aiplatform.user\nZero API keys • Zero SA JSON keys",
+        facecolor="#ECFDF5",
+        edgecolor="#059669",
+        title_color="#065F46",
+    )
+    _draw_box(
+        ax,
+        0.64,
+        0.12,
+        0.31,
+        0.16,
+        "Alerta de orçamento (Cloud Billing)" if pt else "Cloud Billing Budget Alert",
+        "Restrito à API do Vertex AI\nAlertas em 50% / 80% / 100% + previsão\n(Segunda camada atrás do corte local)"
+        if pt
+        else "Scoped to Vertex AI API only\nAlerts at 50% / 80% / 100% + forecast\n(Second layer behind local hard cap)",
+        facecolor=INDIGO_LIGHT,
+        edgecolor=INDIGO,
+        title_color="#3730A3",
+    )
+
+    _arrow(ax, 0.275, 0.705, 0.305, 0.705)
+    _arrow(ax, 0.16, 0.54, 0.16, 0.61)
+    _arrow(ax, 0.42, 0.61, 0.42, 0.54)
+    _arrow(ax, 0.535, 0.705, 0.64, 0.705, "HTTPS\n(ADC)", color=BLUE, lx=0.585, ly=0.755)
+    _arrow(
+        ax,
+        0.64,
+        0.64,
+        0.535,
+        0.46,
+        "tokens +\nJSON",
+        color=TEAL,
+        rad=-0.12,
+        lx=0.585,
+        ly=0.535,
+    )
+    _arrow(ax, 0.795, 0.53, 0.795, 0.59, color="#059669")
+    _arrow(ax, 0.29, 0.35, 0.29, 0.27, color="#475569")
+
+    ax.text(
+        0.02,
+        0.03,
+        "Segurança: .env, terraform.tfvars, *.tfstate*, .cache/ e runs/ ficam no .gitignore; zero IDs pessoais ou segredos nos arquivos versionados."
+        if pt
+        else "Security posture: .env, terraform.tfvars, *.tfstate*, .cache/, and runs/ are gitignored; zero personal project IDs or secrets in committed files.",
+        fontsize=8.1,
+        color=MUTED,
+        style="italic",
+    )
+
+    save_both(fig, "fig_v2_architecture", lang)
+
+
 def main() -> None:
     v1, v2 = load_data()
     for lang in ("en", "pt"):
+        make_fig_v2_architecture(lang)
         make_fig5_variance_best_of_k(v1, v2, lang)
         make_fig6_self_reflect_and_portability(v1, v2, lang)
         make_fig7_dirty_vs_clean_labels(v1, v2, lang)
         make_fig8_abstention_routing_cost(v2, lang)
-    print(f"Generated 8 Phase 2 figures (4 EN + 4 PT-BR, PNG + SVG) in {OUT_DIR}")
+    print(f"Generated 10 Phase 2 figures (5 EN + 5 PT-BR, PNG + SVG) in {OUT_DIR}")
 
 
 if __name__ == "__main__":
